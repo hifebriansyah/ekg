@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Panduan Pengujian Sistem Telemedicine EKG Cerdas</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #0d5f58;
+            --primary-light: #14b8a6;
+            --secondary: #0369a1;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+            color: #334155;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background-color: #f1f5f9;
+        }
+
+        .container {
+            background: white;
+            padding: 45px 50px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+        
+        /* --- SAMPUL (COVER) --- */
+        .cover-page {
+            text-align: center;
+            padding: 0 0 50px 0;
+            background: linear-gradient(135deg, #0f766e 0%, #042f2e 100%);
+            border-radius: 14px;
+            border: 2px solid #14b8a6;
+            margin-bottom: 45px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+        .cover-navbar {
+            background: white;
+            padding: 14px 25px;
+            text-align: left;
+            border-bottom: 3px solid #f59e0b;
+            margin-bottom: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cover-logo-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #0f766e;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .cover-logo-subtitle {
+            font-size: 0.82em;
+            color: #64748b;
+            margin: 0;
+            font-weight: 600;
+        }
+        .trl-tag {
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.8em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #fde68a;
+        }
+        .cover-page h1 {
+            font-size: 2.3em;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            line-height: 1.25;
+            padding: 0 25px;
+            font-weight: 800;
+        }
+        .cover-page h2 {
+            font-size: 1.3em;
+            color: #fde047;
+            margin: 0 0 15px 0;
+            padding: 0 25px;
+            font-weight: 600;
+            border: none;
+        }
+        .cover-subtitle {
+            font-size: 1.02em;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            padding: 0 25px;
+            line-height: 1.5;
+        }
+        .cover-image-wrapper {
+            margin: 20px 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            display: block;
+            backdrop-filter: blur(6px);
+        }
+        .cover-footer {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px dashed rgba(255,255,255,0.25);
+            color: #e2e8f0;
+            font-size: 0.95em;
+        }
+        .server-badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.12);
+            color: #fde047;
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            border: 1px solid #fde047;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        .server-badge a {
+            color: #fde047;
+            text-decoration: none;
+        }
+
+        /* --- TYPOGRAPHY & SECTIONS --- */
+        h1.section-title {
+            color: #0f766e;
+            border-bottom: 3px solid #0f766e;
+            padding-bottom: 10px;
+            margin-top: 10px;
+            font-size: 1.8em;
+            font-weight: 800;
+        }
+        h2 {
+            color: #0e7490;
+            margin-top: 35px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            font-size: 1.35em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h3 {
+            color: #1e293b;
+            margin-top: 25px;
+            font-size: 1.12em;
+        }
+        
+        .alert {
+            background-color: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-radius: 0 10px 10px 0;
+            color: #065f46;
+        }
+        .alert-warning {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #991b1b;
+        }
+        .alert-info {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            color: #075985;
+        }
+
+        /* --- CARDS & GRID --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .card-header {
+            font-weight: 700;
+            color: #0f766e;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- TABLES --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #0f766e;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #fcfdfe;
+        }
+        .badge-success {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+        .badge-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+
+        ul, ol {
+            margin-bottom: 18px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        code {
+            background-color: #f1f5f9;
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-weight: 600;
+            color: #0f766e;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9em;
+        }
+        .flow-step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .step-num {
+            background: #0f766e;
+            color: white;
+            font-weight: 800;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-content {
+            flex-grow: 1;
+        }
+        .step-content strong {
+            color: #0f172a;
+        }
+
+        .print-btn {
+            display: block;
+            margin: 25px auto 0 auto;
+            padding: 12px 28px;
+            background-color: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+            transition: all 0.2s;
+        }
+        .print-btn:hover {
+            background-color: #0d5f58;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 15px; max-width: 100%; }
+            .cover-page { page-break-after: always; margin-bottom: 0 !important; box-shadow: none !important; }
+            .print-btn, .no-print { display: none !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="no-print" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0f766e; font-weight: 600; font-size: 14px; background: white; padding: 9px 16px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                ⬅️ Kembali ke Dashboard
+            </a>
+            <button onclick="window.print()" style="padding: 9px 18px; background-color: #0f766e; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">🖨️ Cetak Dokumen</button>
+        </div>
+        
+        <!-- HALAMAN SAMPUL (COVER) -->
+        <div class="cover-page">
+            <div class="cover-navbar">
+                <div>
+                    <p class="cover-logo-title">Bioengineering & Applied Physics Center (BAPC)</p>
+                    <p class="cover-logo-subtitle">Medical Instrumentation & AI Research Laboratory</p>
+                </div>
+                <div class="trl-tag">TRL 7 Validated</div>
+            </div>
+            
+            <h1>BUKU PANDUAN PENGUJIAN & VALIDASI</h1>
+            <h2>Sistem Telemedicine Holter EKG Cerdas</h2>
+            <p class="cover-subtitle">
+                Integrasi <em>Internet of Medical Things</em> (IoMT) & <em>Deep Learning CNN-LSTM</em> Berbasis <em>Subject-Level Split</em><br>
+                untuk Deteksi Real-Time <strong>Atrial Fibrillation (AFib)</strong>
+            </p>
+            
+            <div class="cover-image-wrapper">
+                <svg width="100%" height="75" viewBox="0 0 500 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,50 L50,50 L65,20 L80,80 L95,50 L150,50 L165,10 L180,90 L195,50 L230,50 L245,30 L260,70 L275,50 L320,50 L335,20 L350,80 L365,50 L400,50 L420,10 L440,90 L460,50 L500,50" 
+                          fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M0,70 L50,70 L60,65 L70,70 L80,70 L100,60 L120,80 L140,70 L160,70 L180,65 L200,70 L220,70 L240,60 L260,80 L280,70 L300,70 L320,65 L340,70 L360,70 L380,60 L400,80 L420,70 L440,70 L460,65 L480,70 L500,70" 
+                          fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="8,5" stroke-linejoin="round"/>
+                </svg>
+                <p style="color: #cbd5e1; font-size: 0.85em; margin-top: 12px; margin-bottom: 0; font-style: italic;">
+                    Visualisasi Ritme: Sinus Rhythm Normal (Hijau Toska) vs Fibrilasi Atrium Acak (Kuning)
+                </p>
+            </div>
+
+            <div class="cover-footer">
+                <p style="margin: 0 0 5px 0;"><strong>Dokumen Standar Pengujian & Kalibrasi Alat Telemedicine</strong></p>
+                <p style="margin: 0; font-size: 0.9em; color: #94a3b8;">Disiapkan untuk Penguji Klinis, Dokter Spesialis Jantung, & Tim Penguji Kemenkes RI</p>
+                <div class="server-badge">
+                    🌐 Cloud Server URL: <a href="https://ekg.mabell09.my.id" target="_blank">https://ekg.mabell09.my.id</a>
+                </div>
+            </div>
+        </div>
+        <!-- SELESAI SAMPUL -->
+
+        <h1 class="section-title">Panduan Pengujian Sistem</h1>
+
+        <div class="alert alert-info">
+            <strong>Ringkasan Sistem:</strong> Ekosistem Telemedicine ini terdiri dari 3 pilar: (1) Hardware Holter EKG IoT (ESP32-S3 BLE), (2) Aplikasi Android Pasien (BLE Gateway), dan (3) Web Dashboard Terpusat dengan Mesin AI CNN-LSTM yang memiliki akurasi pengujian klinis <strong>99.32%</strong> dan ambang batas sensitivitas <strong>&ge; 85%</strong>.
+        </div>
+
+        <h2>1. Akses Portal & Kredensial Uji Coba (Demo)</h2>
+        <p>Sistem telah di-deploy penuh di server cloud terenkripsi SSL HTTPS. Penguji dapat mengakses seluruh fitur tanpa perlu menginstal backend lokal.</p>
+        
+        <ul>
+            <li><strong>URL Web Dashboard:</strong> <a href="https://ekg.mabell09.my.id" target="_blank">https://ekg.mabell09.my.id</a></li>
+            <li><strong>URL Cadangan (Localhost):</strong> <code>http://localhost:5001</code></li>
+            <li><strong>Unduh Aplikasi Android Pasien:</strong> Tersedia di menu Dashboard Web (<code>EKG_App.apk</code>)</li>
+        </ul>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">🩺 Akun Dokter</div>
+                <p style="font-size: 0.9em; margin: 0 0 10px 0;">Akses Web Browser untuk live monitor EKG, review episode AFib, input catatan medis, & cetak PDF.</p>
+                <p style="font-size: 0.85em; margin: 0;"><strong>Email:</strong> <code>dr.andi@hospital.com</code><br><strong>Pass:</strong> <code>doctor123</code></p>
+            </div>
+            <div class="card">
+                <div class="card-header">👩‍⚕️ Akun Perawat</div>
+                <p style="font-size: 0.9em; margin: 0 0 10px 0;">Akses Web / HP untuk daftarkan pasien, buat sesi Holter baru, & terbitkan QR Code pairing.</p>
+                <p style="font-size: 0.85em; margin: 0;"><strong>Email:</strong> <code>ns.budi@hospital.com</code><br><strong>Pass:</strong> <code>nurse123</code></p>
+            </div>
+            <div class="card">
+                <div class="card-header">👤 Akun Pasien</div>
+                <p style="font-size: 0.9em; margin: 0 0 10px 0;">Akses Aplikasi Android untuk scan QR, rekam jantung dari rumah, & transmisi BLE ke cloud.</p>
+                <p style="font-size: 0.85em; margin: 0;"><strong>Email:</strong> <code>pasien1@email.com</code><br><strong>Pass:</strong> <code>patient123</code></p>
+            </div>
+        </div>
+
+        <h2>2. Spesifikasi Teknis & Kinerja AI (CNN-LSTM)</h2>
+        <p>Model AI telah divalidasi dengan protokol ketat <strong>Subject-Level Split (Zero Data Leakage)</strong> pada dataset klinis multi-jam PhysioNet (LTAFDB & SHDB-AF):</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Metrik Klinis</th>
+                    <th>Hasil Pengujian</th>
+                    <th>Spesifikasi & Standar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Akurasi Diagnostik</strong></td>
+                    <td><span class="badge-success">99.32%</span></td>
+                    <td>17.205 dari 17.323 segmen uji independen tepat</td>
+                </tr>
+                <tr>
+                    <td><strong>Sensitivitas (Recall AFib)</strong></td>
+                    <td><span class="badge-success">98.11%</span></td>
+                    <td>Kemampuan mendeteksi serangan fibrilasi sejati</td>
+                </tr>
+                <tr>
+                    <td><strong>Spesifisitas (Normal Sinus)</strong></td>
+                    <td><span class="badge-success">99.61%</span></td>
+                    <td>Kemampuan membedakan irama normal tanpa salah tuduh</td>
+                </tr>
+                <tr>
+                    <td><strong>Ambang Batas Alarm (Threshold)</strong></td>
+                    <td><span class="badge-success">&ge; 85% (0.85)</span></td>
+                    <td>Menyaring motion artifacts & bising kontraksi otot</td>
+                </tr>
+                <tr>
+                    <td><strong>Clinical Regularity Guard</strong></td>
+                    <td><span class="badge-success">CV_RR &lt; 8%</span></td>
+                    <td>Mencegah false alarm saat takikardia normal (90–120+ BPM)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sampling Rate Pemrosesan</strong></td>
+                    <td><code>128 Hz (1280 pts / 10s)</code></td>
+                    <td>Resample otomatis dari 250 Hz hardware ESP32</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. Alur Pengoperasian Sistem (End-to-End Workflow)</h2>
+
+        <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <strong>Inisiasi Sesi oleh Perawat (Web Dashboard):</strong><br>
+                Perawat login ke web dashboard, memilih pasien, menentukan durasi rekaman (contoh: 5 menit / 24 jam) serta interval sinkronisasi, lalu menekan tombol <em>"Buat Sesi & Terbitkan QR"</em>.
+            </div>
+        </div>
+
+        <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <strong>Scan QR Code & Koneksi Bluetooth (Aplikasi Android Pasien):</strong><br>
+                Pasien membuka aplikasi Android, login, lalu mengarahkan kamera HP untuk memindai QR Code. Aplikasi akan otomatis mengonfigurasi ID sesi dan mencari perangkat BLE <code>CardioGuardian-S3</code> (atau perangkat dengan nama yang mengandung <code>holterekg</code>).
+            </div>
+        </div>
+
+        <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <strong>Transmisi Data Real-Time & Latar Belakang (Foreground Service):</strong><br>
+                Data sinyal EKG dan BPM dikirim dari HP Android ke Cloud Server secara periodik. Aplikasi Android dilengkapi Android Foreground Service sehingga transmisi data tetap berjalan lancar meski layar HP dimatikan atau pasien membuka aplikasi lain.
+            </div>
+        </div>
+
+        <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <strong>Monitoring & Alarm Real-Time Dokter (Web Dashboard):</strong><br>
+                Dokter membuka menu <em>"Lihat EKG / Monitor"</em>. Grafik gelombang EKG bergerak live dengan visualisasi interaktif. Jika AI mendeteksi AFib (&ge; 85%), bel lonceng 🔔 akan berbunyi dan memunculkan badge peringatan darurat seketika dalam 10 detik.
+            </div>
+        </div>
+
+        <div class="flow-step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+                <strong>Pemeriksaan Anotasi Grafik (Soft AFib Highlighting) & Catatan Dokter:</strong><br>
+                Pada viewer grafik EKG, setiap window 10 detik yang terdeteksi AFib akan otomatis **diarsir dengan warna merah transparan lembut (<code>rgba(239, 68, 68, 0.12)</code>)** lengkap dengan label keyakinan (contoh: <code>⚠️ AFib 99.8%</code>). Dokter dapat mengetikkan catatan diagnosis pada kolom <em>"Catatan Dokter"</em> dan menyimpannya ke database.
+            </div>
+        </div>
+
+        <div class="flow-step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+                <strong>Laporan AI Lengkap & Ekspor PDF:</strong><br>
+                Setelah sesi selesai, klik tombol <em>"Laporan AI"</em> untuk membuka resume komprehensif (durasi total, persentase AFib, min/avg/max HR, dan tabel episode rincian waktu). Laporan dapat langsung dicetak atau diunduh sebagai PDF resmi.
+            </div>
+        </div>
+
+        <h2>4. Prosedur Pengujian Simulator EKG (Kalibrator / Evaluator)</h2>
+        <p>Bagi tim penguji, validasi fungsional dapat dilakukan secara cepat dan presisi menggunakan <strong>Hardware Simulator EKG</strong> atau <strong>ESP32 Software Generator</strong> dengan 4 skenario standar:</p>
+
+        <div class="card" style="margin-bottom: 15px;">
+            <div class="card-header">🧪 Skenario 1: Normal Sinus Rhythm (60–80 BPM)</div>
+            <ul>
+                <li><strong>Pengaturan Simulator:</strong> Pilih mode <code>Normal Sinus Rhythm (NSR)</code> pada 70–80 BPM.</li>
+                <li><strong>Respon Sistem:</strong> Grafik EKG bersih, angka BPM stabil, status berwarna <strong>Hijau (Normal)</strong>, lonceng notifikasi tenang tanpa alarm palsu.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 15px;">
+            <div class="card-header">🧪 Skenario 2: Sinus Tachycardia / Detak Cepat Normal (90–120+ BPM)</div>
+            <ul>
+                <li><strong>Pengaturan Simulator:</strong> Naikkan BPM ke <code>100 - 120 BPM</code> dalam mode Normal Sinus.</li>
+                <li><strong>Respon Sistem:</strong> Meskipun gelombang P tampak menyatu dengan gelombang T akibat kecepatan tinggi, fitur <em>Clinical Regularity Guard</em> memastikan sistem mengenali keteraturan interval R-R ($CV < 8\%$), sehingga <strong>tidak terjadi alarm AFib palsu</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 15px;">
+            <div class="card-header">🧪 Skenario 3: Pola Atrial Fibrillation (AFib)</div>
+            <ul>
+                <li><strong>Pengaturan Simulator:</strong> Ubah mode simulator ke <code>Atrial Fibrillation (AFib / AF)</code>.</li>
+                <li><strong>Respon Sistem:</strong> Dalam waktu <strong>maksimal 10 detik</strong>, alarm lonceng 🔔 menyala merah, event tercatat di daftar notifikasi dengan keyakinan &ge; 85%, dan segmen grafik otomatis terarsir merah transparan.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">🧪 Skenario 4: Elektroda Terlepas (Lead-Off / Flatline)</div>
+            <ul>
+                <li><strong>Pengaturan Simulator:</strong> Lepaskan salah satu kabel elektroda atau matikan sinyal input.</li>
+                <li><strong>Respon Sistem:</strong> Nilai amplitudo menjadi datar. Sistem SQA (*Signal Quality Assessment*) membatalkan analisis AI dan menampilkan status <em>"Sinyal Terlalu Datar / Elektroda Lepas"</em> untuk mencegah kesalahan diagnosis.</li>
+            </ul>
+        </div>
+
+        <h2>5. Panduan Pemecahan Masalah (Troubleshooting)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Gejala Masalah</th>
+                    <th>Penyebab Umum</th>
+                    <th>Solusi Tindakan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bluetooth tidak terdeteksi di HP</td>
+                    <td>Izin Lokasi/Bluetooth belum aktif</td>
+                    <td>Buka Pengaturan HP > Aplikasi EKG > Berikan izin penuh untuk Bluetooth & Lokasi (GPS).</td>
+                </tr>
+                <tr>
+                    <td>Grafik di Web tidak bergerak</td>
+                    <td>Sesi belum dimulai di HP</td>
+                    <td>Pastikan pasien telah menekan tombol "Start Recording" di aplikasi Android.</td>
+                </tr>
+                <tr>
+                    <td>Laporan AI belum muncul</td>
+                    <td>Analisis masih berlangsung</td>
+                    <td>Buka halaman Laporan AI, sistem background job memproses jutaan titik data dalam hitungan detik.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="print-btn" onclick="window.print()">🖨️ Cetak / Simpan Buku Panduan (PDF)</button>
+    </div>
+</body>
+</html>

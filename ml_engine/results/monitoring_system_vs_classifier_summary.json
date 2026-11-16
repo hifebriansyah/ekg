@@ -1,0 +1,54 @@
+{
+    "study": "Disentangling Standalone Classifier vs Clinical Monitoring System Persistence Policy",
+    "dataset": "PhysioNet MIT-BIH Atrial Fibrillation Database (AFDB, 23 patients, 84,334 windows)",
+    "threshold": 0.5763,
+    "monitoring_modes": [
+        {
+            "evaluation_mode": "1. Raw Classifier (Isolated 10s Window)",
+            "description": "Standalone CNN-LSTM model predictions at T* = 0.5763 without temporal continuity rules",
+            "tn": 38851,
+            "fp": 11273,
+            "fn": 6129,
+            "tp": 28081,
+            "accuracy": 79.37,
+            "sensitivity": 82.08,
+            "specificity": 77.51,
+            "precision": 71.35,
+            "f1_score": 76.34
+        },
+        {
+            "evaluation_mode": "2. Monitoring System (Persistence >= 20s / 2 Windows)",
+            "description": "Alarm triggered only if AF detected in at least 2 consecutive windows; isolates transient noise",
+            "tn": 39474,
+            "fp": 10650,
+            "fn": 6837,
+            "tp": 27373,
+            "accuracy": 79.26,
+            "sensitivity": 80.01,
+            "specificity": 78.75,
+            "precision": 71.99,
+            "f1_score": 75.79
+        },
+        {
+            "evaluation_mode": "3. Clinical Monitoring System (AHA/ESC Guideline >= 30s)",
+            "description": "Clinical episode flagged only if AF persists >= 30s (>= 3 consecutive windows); eliminates micro-transients",
+            "tn": 39903,
+            "fp": 10221,
+            "fn": 7388,
+            "tp": 26822,
+            "accuracy": 79.12,
+            "sensitivity": 78.4,
+            "specificity": 79.61,
+            "precision": 72.41,
+            "f1_score": 75.29
+        }
+    ],
+    "alert_throttling_analysis": {
+        "total_monitoring_hours": 234.26,
+        "unthrottled_window_alerts": 39354,
+        "unthrottled_alerts_per_hour": 167.99,
+        "throttled_episode_alerts_60s_cooldown": 7511,
+        "throttled_alerts_per_hour": 32.06,
+        "alert_fatigue_reduction_percentage": 80.91
+    }
+}

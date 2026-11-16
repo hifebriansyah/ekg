@@ -1,0 +1,37 @@
+{
+    "accuracy": {
+        "mean": 0.7918,
+        "std": 0.3017,
+        "ci_lower_95": 0.6656,
+        "ci_upper_95": 0.9078,
+        "n_evaluated_patients": 23
+    },
+    "sensitivity": {
+        "mean": 0.8951,
+        "std": 0.1945,
+        "ci_lower_95": 0.8004,
+        "ci_upper_95": 0.9614,
+        "n_evaluated_patients": 23
+    },
+    "specificity": {
+        "mean": 0.7874,
+        "std": 0.3309,
+        "ci_lower_95": 0.6424,
+        "ci_upper_95": 0.9183,
+        "n_evaluated_patients": 21
+    },
+    "precision": {
+        "mean": 0.6889,
+        "std": 0.3737,
+        "ci_lower_95": 0.5285,
+        "ci_upper_95": 0.8477,
+        "n_evaluated_patients": 23
+    },
+    "f1_score": {
+        "mean": 0.6873,
+        "std": 0.3245,
+        "ci_lower_95": 0.5527,
+        "ci_upper_95": 0.8159,
+        "n_evaluated_patients": 23
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "threshold_mode": "operational_0.85",
+    "threshold_val": 0.85,
+    "tn": 40578,
+    "fp": 9546,
+    "fn": 8341,
+    "tp": 25869,
+    "accuracy": 0.787902862427965,
+    "sensitivity": 0.756182402806197,
+    "specificity": 0.8095523102705291,
+    "precision": 0.7304531977975434,
+    "f1_score": 0.7430951526032316,
+    "roc_auc": 0.8995571701268839
+}

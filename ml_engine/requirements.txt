@@ -1,0 +1,9 @@
+wfdb
+numpy
+pandas
+scipy
+scikit-learn
+tensorflow
+flask
+flask-cors
+matplotlib

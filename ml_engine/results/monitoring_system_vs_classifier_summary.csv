@@ -1,0 +1,4 @@
+evaluation_mode,description,tn,fp,fn,tp,accuracy,sensitivity,specificity,precision,f1_score
+1. Raw Classifier (Isolated 10s Window),Standalone CNN-LSTM model predictions at T* = 0.5763 without temporal continuity rules,38851,11273,6129,28081,79.37,82.08,77.51,71.35,76.34
+2. Monitoring System (Persistence >= 20s / 2 Windows),Alarm triggered only if AF detected in at least 2 consecutive windows; isolates transient noise,39474,10650,6837,27373,79.26,80.01,78.75,71.99,75.79
+3. Clinical Monitoring System (AHA/ESC Guideline >= 30s),Clinical episode flagged only if AF persists >= 30s (>= 3 consecutive windows); eliminates micro-transients,39903,10221,7388,26822,79.12,78.4,79.61,72.41,75.29

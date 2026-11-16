@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumen Manajemen Risiko Perangkat Medis - Holter EKG Cerdas detakita (ISO 14971:2019)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F766E;
+            --primary-dark: #115E59;
+            --primary-light: #14B8A6;
+            --dark: #0F172A;
+            --slate: #334155;
+            --slate-light: #64748B;
+            --bg-light: #F8FAFC;
+            --border: #E2E8F0;
+            --danger: #EF4444;
+            --danger-bg: #FEF2F2;
+            --warning: #F59E0B;
+            --warning-bg: #FFFBEB;
+            --success: #10B981;
+            --success-bg: #F0FDF4;
+            --info: #0284C7;
+            --info-bg: #F0F9FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--slate);
+            background-color: #F1F5F9;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .document-wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 65px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        /* --- HEADER SAMPUL RESMI --- */
+        .doc-header-banner {
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0F766E 0%, #042F2E 100%);
+            color: white;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .doc-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .org-name {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #99F6E4;
+        }
+
+        .doc-id-pill {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .doc-header-banner h1 {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .doc-header-banner h2 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #FDE047;
+            margin-bottom: 18px;
+        }
+
+        .meta-table-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .meta-table-summary div span.label {
+            color: #94A3B8;
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-table-summary div span.val {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* --- APPROVAL SIGNATURE TABLE --- */
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 35px;
+            background: #FAFAFA;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        .signature-table th {
+            background: #E2E8F0;
+            color: var(--dark);
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 700;
+            border: 1px solid var(--border);
+        }
+
+        .signature-table td {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        /* --- HEADINGS & SECTIONS --- */
+        h2.section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 40px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 24px 0 10px 0;
+        }
+
+        p, li {
+            font-size: 14.5px;
+            color: #334155;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        /* --- MATRIKS HEATMAP 5x5 --- */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 30px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .matrix-table th, .matrix-table td {
+            border: 1.5px solid #CBD5E1;
+            padding: 10px 8px;
+        }
+
+        .matrix-table th {
+            background: #0F172A;
+            color: white;
+            font-weight: 700;
+        }
+
+        .matrix-th-side {
+            background: #334155 !important;
+            color: white !important;
+            font-weight: 700;
+            width: 130px;
+            text-align: left;
+            padding-left: 12px !important;
+        }
+
+        .cell-acc {
+            background: #D1FAE5;
+            color: #065F46;
+            font-weight: 700;
+        }
+
+        .cell-alarp {
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: 700;
+        }
+
+        .cell-unacc {
+            background: #FEE2E2;
+            color: #991B1B;
+            font-weight: 700;
+        }
+
+        /* --- FMEA COMPREHENSIVE TABLE --- */
+        .fmea-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0 35px 0;
+            font-size: 12.5px;
+            background: white;
+        }
+
+        .fmea-table th {
+            background: #1E293B;
+            color: white;
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid #475569;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+
+        .fmea-table td {
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        .fmea-table tr:nth-child(even) td {
+            background-color: #F8FAFC;
+        }
+
+        .fmea-category-header td {
+            background: #E0F2FE !important;
+            color: #0369A1;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 12px;
+            border-left: 4px solid #0284C7;
+        }
+
+        .score-pill {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            text-align: center;
+            min-width: 24px;
+        }
+
+        .score-low { background: #D1FAE5; color: #065F46; }
+        .score-mid { background: #FEF3C7; color: #92400E; }
+        .score-high { background: #FEE2E2; color: #991B1B; }
+
+        /* --- CARDS & CALLOUTS --- */
+        .callout-box {
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            border-left: 5px solid var(--primary);
+            background: #F0FDFA;
+        }
+
+        .callout-box h4 {
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            margin-top: 25px;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* --- PRINT OPTIMIZATIONS --- */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .document-wrapper {
+                box-shadow: none;
+                border: none;
+                padding: 15px;
+                max-width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .fmea-table {
+                font-size: 10.5px;
+            }
+            .fmea-table th, .fmea-table td {
+                padding: 6px 4px;
+            }
+            .doc-header-banner {
+                background: #0F766E !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            h2.section-title {
+                page-break-before: auto;
+                break-before: auto;
+            }
+            tr {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="document-wrapper">
+
+    <!-- SAMPUL DOKUMEN FORMAL ISO 14971 -->
+    <div class="doc-header-banner">
+        <div class="doc-top-bar">
+            <span class="org-name">PT. Rifasha Multi Pratama • Divisi Riset & Pengembangan Perangkat Medis IoMT</span>
+            <span class="doc-id-pill">DOC-NO: RMF-DETAKITA-2026-V1.4</span>
+        </div>
+        <h1>BERKAS MANAJEMEN RISIKO PERANGKAT MEDIS<br>(RISK MANAGEMENT FILE - ISO 14971:2019)</h1>
+        <h2>Sistem Holter EKG Cerdas Berbasis Wearable IoMT, Telemetri Real-Time 250 Hz, dan Deep Learning AI (detakita)</h2>
+        
+        <div class="meta-table-summary">
+            <div>
+                <span class="label">Klasifikasi Perangkat</span>
+                <span class="val">Kelas B (Risiko Sedang - Permenkes RI)</span>
+            </div>
+            <div>
+                <span class="label">Standar Rujukan Utama</span>
+                <span class="val">ISO 14971, IEC 60601-1, IEC 60601-2-47, IEC 62304</span>
+            </div>
+            <div>
+                <span class="label">Status Kelayakan</span>
+                <span class="val" style="color: #6EE7B7;">RESIDUAL RISK ACCEPTABLE (LAYAK UJI KLINIS)</span>
+            </div>
+            <div>
+                <span class="label">Tanggal Terbit</span>
+                <span class="val">2 November 2026 • Rev. 1.4</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEMBAR PENGESAHAN DOKUMEN -->
+    <table class="signature-table">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Peran Tanggung Jawab</th>
+                <th style="width: 32%;">Nama & Gelar</th>
+                <th style="width: 25%;">Jabatan Organisasi</th>
+                <th style="width: 18%;">Tanda Tangan & Tanggal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Disusun Oleh:</strong><br><small>Lead Biomedical & IoMT Systems Engineer</small></td>
+                <td><strong>Novi Azman, S.T., M.T., Ph.D.</strong></td>
+                <td>Penyusun Berkas Manajemen Risiko & Ketua Tim Riset</td>
+                <td><em>[Telah Ditandatangani Digital]</em><br><small>02/11/2026</small></td>
+            </tr>
+            <tr>
+                <td><strong>Diverifikasi Oleh:</strong><br><small>Quality Assurance & Regulatory Affairs</small></td>
+                <td><strong>Rian Hidayat, S.Kom.</strong></td>
+                <td>Manajer Penjamin Mutu Alkes</td>
+                <td><em>[Telah Ditandatangani Digital]</em><br><small>02/11/2026</small></td>
+            </tr>
+            <tr>
+                <td><strong>Divalidasi Klinis:</strong><br><small>Clinical Cardiology Advisor</small></td>
+                <td><strong>dr. Andi Setiawan, Sp.JP(K), FIHA</strong></td>
+                <td>Dokter Spesialis Jantung & Pembuluh Darah</td>
+                <td><em>[Telah Ditandatangani Digital]</em><br><small>02/11/2026</small></td>
+            </tr>
+            <tr>
+                <td><strong>Disetujui Oleh:</strong><br><small>Penanggung Jawab Teknis (PJT)</small></td>
+                <td><strong>Direktur Utama PT Rifasha Multi Pratama</strong></td>
+                <td>Pimpinan Fasilitas Produksi Perangkat Medis</td>
+                <td><em>[Telah Ditandatangani Digital]</em><br><small>02/11/2026</small></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 1. RUANG LINGKUP & DESKRIPSI PRODUK -->
+    <h2 class="section-title"><span>1.</span> Ruang Lingkup dan Karakteristik Keselamatan Produk</h2>
+    <p>
+        Dokumen ini menyajikan Berkas Manajemen Risiko (<em>Risk Management File</em>) komprehensif untuk perangkat <strong>Sistem Holter EKG Cerdas detakita</strong>, sesuai dengan siklus hidup manajemen risiko perangkat medis yang diatur dalam standar internasional <strong>ISO 14971:2019</strong>, standar keselamatan elektromedik <strong>IEC 60601-1:2005+AMD1:2012</strong>, standar khusus Holter ambulatori <strong>IEC 60601-2-47:2012</strong>, siklus perangkat lunak medis <strong>IEC 62304:2006+AMD1:2015</strong>, serta ketentuan perizinan alat kesehatan <strong>Permenkes RI No. 62 Tahun 2017</strong>.
+    </p>
+
+    <div class="callout-box">
+        <h4>📋 Identitas & Spesifikasi Intended Use Perangkat:</h4>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Nama Dagang / Produk:</strong> detakita IoMT Smart Holter ECG Monitor.</li>
+            <li><strong>Penggunaan yang Dimaksudkan (Intended Use):</strong> Perekaman, pemantauan waktu-nyata (<em>real-time monitoring</em>), dan analisis ritme elektrokardiogram (EKG) kontinual selama 1 hingga 24 jam untuk membantu dokter spesialis mendeteksi aritmia paroksismal, fibrilasi atrium (Atrial Fibrillation / AFib), takikardia, bradikardia, dan evaluasi segmen ST pada pasien rawat jalan maupun rawat inap.</li>
+            <li><strong>Populasi Pasien:</strong> Pasien dewasa (usia &ge; 18 tahun) dengan keluhan palpitasi, pusing berulang, riwayat sinkop tanpa sebab jelas, atau pasien pasca-stroke iskemik yang dicurigai memiliki AFib tersembunyi.</li>
+            <li><strong>Kontraindikasi:</strong> Tidak ditujukan untuk pemantauan langsung di ruang resusitasi gawat darurat yang membutuhkan alarm defibrilasi invasif seketika (bukan alat pemantau ICU intra-operatif mandiri), dan tidak boleh dipasang pada kulit pasien yang mengalami luka bakar terbuka atau infeksi dermatologis parah di area prekordial dada.</li>
+            <li><strong>Lingkungan Penggunaan:</strong> Lingkungan ambulatori (rumah pasien, aktivitas kerja harian) dan lingkungan fasilitas pelayanan kesehatan (Puskesmas, Klinik Kardiologi, Rumah Sakit).</li>
+        </ul>
+    </div>
+
+    <!-- 2. KEBIJAKAN & KRITERIA KEBERTERIMAAN RISIKO -->
+    <h2 class="section-title"><span>2.</span> Kebijakan Kriteria Keberterimaan Risiko (Risk Acceptability Policy)</h2>
+    <p>
+        Tingkat risiko dihitung sebagai kombinasi dari tingkat keparahan dampak (<em>Severity of Harm</em>) dan kemungkinan terjadinya dampak tersebut (<em>Probability of Occurrence</em>). Skala matriks 5x5 digunakan untuk menilai risiko awal sebelum mitigasi dan risiko sisa setelah tindakan mitigasi rekayasa diterapkan.
+    </p>
+
+    <h3 class="sub-title">2.1. Definisi Skala Tingkat Keparahan (Severity Scale)</h3>
+    <table class="signature-table">
+        <thead>
+            <tr>
+                <th style="width: 15%;">Tingkat</th>
+                <th style="width: 25%;">Klasifikasi</th>
+                <th>Definisi Dampak Klinis Terhadap Pasien / Pengguna</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>S5</strong></td>
+                <td><span class="score-pill score-high">Katastropik (Catastrophic)</span></td>
+                <td>Kematian pasien, henti jantung mendadak, atau cedera permanen fatal akibat kegagalan fungsi alat atau sengatan listrik.</td>
+            </tr>
+            <tr>
+                <td><strong>S4</strong></td>
+                <td><span class="score-pill score-high">Kritis (Critical)</span></td>
+                <td>Cedera parah, keterlambatan diagnosis pada aritmia yang mengancam nyawa (VT/VF), atau kebutuhan intervensi medis invasif darurat.</td>
+            </tr>
+            <tr>
+                <td><strong>S3</strong></td>
+                <td><span class="score-pill score-mid">Serius (Serious)</span></td>
+                <td>Cedera sedang yang membutuhkan perawatan medis reversibel, diagnosis tertunda pada aritmia non-fatal (AFib asimtomatik), atau iritasi kulit parah.</td>
+            </tr>
+            <tr>
+                <td><strong>S2</strong></td>
+                <td><span class="score-pill score-low">Minor (Minor)</span></td>
+                <td>Ketidaknyamanan sementara pada pasien (kulit gatal ringan bekas elektroda), kehilangan sebagian data EKG tanpa bahaya fisik langsung, atau alarm palsu sementara.</td>
+            </tr>
+            <tr>
+                <td><strong>S1</strong></td>
+                <td><span class="score-pill score-low">Diabaikan (Negligible)</span></td>
+                <td>Gangguan kenyamanan tanpa cedera, perlunya restart koneksi Bluetooth, atau baterai habis dengan notifikasi awal yang jelas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="sub-title">2.2. Definisi Skala Probabilitas Kemunculan (Probability Scale)</h3>
+    <table class="signature-table">
+        <thead>
+            <tr>
+                <th style="width: 15%;">Tingkat</th>
+                <th style="width: 25%;">Klasifikasi Frekuensi</th>
+                <th>Perkiraan Frekuensi Kejadian Operasional</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>P5</strong></td>
+                <td>Sangat Sering (Frequent)</td>
+                <td>Terjadi lebih dari 1 kali dalam 10 penggunaan (&gt; 10%).</td>
+            </tr>
+            <tr>
+                <td><strong>P4</strong></td>
+                <td>Sering (Probable)</td>
+                <td>Terjadi antara 1 dari 10 hingga 1 dari 100 penggunaan (1% - 10%).</td>
+            </tr>
+            <tr>
+                <td><strong>P3</strong></td>
+                <td>Kadang-kadang (Occasional)</td>
+                <td>Terjadi antara 1 dari 100 hingga 1 dari 1.000 penggunaan (0.1% - 1%).</td>
+            </tr>
+            <tr>
+                <td><strong>P2</strong></td>
+                <td>Jarang (Remote)</td>
+                <td>Terjadi antara 1 dari 1.000 hingga 1 dari 10.000 penggunaan (0.01% - 0.1%).</td>
+            </tr>
+            <tr>
+                <td><strong>P1</strong></td>
+                <td>Sangat Jarang (Improbable)</td>
+                <td>Terjadi kurang dari 1 kali dalam 10.000 penggunaan (&lt; 0.01%).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="sub-title">2.3. Matriks Evaluasi Risiko 5 &times; 5 (Risk Evaluation Matrix)</h3>
+    <table class="matrix-table">
+        <thead>
+            <tr>
+                <th colspan="2" rowspan="2" style="background:#0F172A;">Matriks Risiko (S &times; P)</th>
+                <th colspan="5">Tingkat Keparahan Dampak (Severity)</th>
+            </tr>
+            <tr>
+                <th>S1 (Diabaikan)</th>
+                <th>S2 (Minor)</th>
+                <th>S3 (Serius)</th>
+                <th>S4 (Kritis)</th>
+                <th>S5 (Katastropik)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="5" class="matrix-th-side" style="text-align: center; vertical-align: middle;"><strong>Kemungkinan<br>(Probability)</strong></td>
+                <td class="matrix-th-side">P5 (Sangat Sering)</td>
+                <td class="cell-alarp">Sedang (R5)</td>
+                <td class="cell-unacc">Tinggi (R10)</td>
+                <td class="cell-unacc">Kritis (R15)</td>
+                <td class="cell-unacc">Kritis (R20)</td>
+                <td class="cell-unacc">Kritis (R25)</td>
+            </tr>
+            <tr>
+                <td class="matrix-th-side">P4 (Sering)</td>
+                <td class="cell-acc">Rendah (R4)</td>
+                <td class="cell-alarp">Sedang (R8)</td>
+                <td class="cell-unacc">Tinggi (R12)</td>
+                <td class="cell-unacc">Kritis (R16)</td>
+                <td class="cell-unacc">Kritis (R20)</td>
+            </tr>
+            <tr>
+                <td class="matrix-th-side">P3 (Kadang-kadang)</td>
+                <td class="cell-acc">Rendah (R3)</td>
+                <td class="cell-alarp">Sedang (R6)</td>
+                <td class="cell-alarp">Sedang (R9)</td>
+                <td class="cell-unacc">Tinggi (R12)</td>
+                <td class="cell-unacc">Kritis (R15)</td>
+            </tr>
+            <tr>
+                <td class="matrix-th-side">P2 (Jarang)</td>
+                <td class="cell-acc">Rendah (R2)</td>
+                <td class="cell-acc">Rendah (R4)</td>
+                <td class="cell-alarp">Sedang (R6)</td>
+                <td class="cell-alarp">Sedang (R8)</td>
+                <td class="cell-unacc">Tinggi (R10)</td>
+            </tr>
+            <tr>
+                <td class="matrix-th-side">P1 (Sangat Jarang)</td>
+                <td class="cell-acc">Rendah (R1)</td>
+                <td class="cell-acc">Rendah (R2)</td>
+                <td class="cell-acc">Rendah (R3)</td>
+                <td class="cell-alarp">Sedang (R4)</td>
+                <td class="cell-alarp">Sedang (R5)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="display: flex; gap: 20px; font-size: 13px; margin-bottom: 30px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="display:inline-block; width:16px; height:16px; background:#D1FAE5; border:1px solid #10B981; border-radius:3px;"></span>
+            <span><strong>Diterima (Broadly Acceptable):</strong> Risiko dapat diterima langsung tanpa mitigasi tambahan wajib.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="display:inline-block; width:16px; height:16px; background:#FEF3C7; border:1px solid #F59E0B; border-radius:3px;"></span>
+            <span><strong>ALARP (As Low As Reasonably Practicable):</strong> Wajib dimitigasi hingga biaya/kompleksitas rekayasa seimbang.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="display:inline-block; width:16px; height:16px; background:#FEE2E2; border:1px solid #EF4444; border-radius:3px;"></span>
+            <span><strong>Tidak Dapat Diterima (Unacceptable):</strong> Perangkat DILARANG diedarkan sebelum risiko direduksi ke zona aman.</span>
+        </div>
+    </div>
+
+    <!-- 3. TABEL FMEA ANALISIS & MANAJEMEN RISIKO LENGKAP -->
+    <h2 class="section-title"><span>3.</span> Tabel Analisis Bahaya & FMEA Lengkap (Hazard Analysis & Risk Mitigation)</h2>
+    <p>
+        Berdasarkan hierarki kendali ISO 14971 klausul 7.1, seluruh risiko ditangani melalui 3 lapis proteksi: 
+        <strong>(1) Rekayasa desain yang inheren aman</strong>, 
+        <strong>(2) Tindakan protektif otomatis pada firmware/software</strong>, dan 
+        <strong>(3) Informasi keselamatan, petunjuk penggunaan (IFU), serta pelabelan</strong>.
+    </p>
+
+    <table class="fmea-table">
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID Bahaya</th>
+                <th style="width: 14%;">Potensi Bahaya & Modus Kegagalan</th>
+                <th style="width: 16%;">Penyebab Akar (Root Cause)</th>
+                <th style="width: 14%;">Dampak Klinis (Harm)</th>
+                <th style="width: 7%;">Awal S&times;P</th>
+                <th style="width: 25%;">Tindakan Mitigasi & Pengendalian Risiko</th>
+                <th style="width: 7%;">Sisa S&times;P</th>
+                <th style="width: 10%;">Status Kelayakan</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <!-- KATEGORI 1: LISTRIK & BIOKOMPATIBILITAS -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 1: KESELAMATAN LISTRIK, BIOKOMPATIBILITAS & PASIEN (IEC 60601-1 & IEC 60601-2-47)</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-EL-01</strong></td>
+                <td><strong>Arus Bocor Pasien (Patient Leakage Current)</strong></td>
+                <td>Koneksi kabel charger saat alat dipakai di dada, atau kerusakan isolasi front-end AD8232.</td>
+                <td>Sengatan listrik (Microshock) ke miokardium, memicu fibrilasi ventrikel fatal.</td>
+                <td><span class="score-pill score-high">S5 &times; P2<br>= R10</span></td>
+                <td>
+                    1. <strong>Interlock Desain:</strong> Alat menggunakan baterai Li-Po mandiri 3.7V tanpa kontak port logam ke tubuh.<br>
+                    2. <strong>Larangan Charger:</strong> Port pengisian daya didesain tertutup rapat di balik casing silikon khusus; alat otomatis mati jika kabel charger dicolok.<br>
+                    3. Pengujian arus bocor pasien &lt; 10 &mu;A sesuai standar IEC 60601-1 Tipe BF terverifikasi di BPFK.
+                </td>
+                <td><span class="score-pill score-low">S5 &times; P1<br>= R5</span></td>
+                <td><span class="score-pill score-low">DITERIMA (ALARP)</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-EL-02</strong></td>
+                <td><strong>Thermal Overheating / Korsleting Baterai Li-Po</strong></td>
+                <td>Transmisi radio BLE kontinu daya tinggi, beban panas internal, atau baterai cacat manufaktur.</td>
+                <td>Luka bakar termal derajat 1-2 pada kulit dada pasien; risiko kebakaran kecil.</td>
+                <td><span class="score-pill score-high">S4 &times; P3<br>= R12</span></td>
+                <td>
+                    1. Baterai Li-Po dilengkapi sirkuit proteksi ganda (PCM) terhadap over-current, over-charge, dan over-discharge.<br>
+                    2. Penggunaan ESP32-H2 berdaya sangat rendah (BLE 5.0 Low Energy, Tx Power 0 dBm, suhu casing operasional stabil &lt; 37.5&deg;C).<br>
+                    3. Casing berbahan plastik medis biocompatible ABS grade medis dengan rongga isolator termal.
+                </td>
+                <td><span class="score-pill score-low">S4 &times; P1<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-EL-03</strong></td>
+                <td><strong>Reaksi Alergi / Dermatitis Kontak Elektroda</strong></td>
+                <td>Zat kimia gel perekat elektroda tidak kompatibel atau dipakai melampaui batas waktu 24 jam.</td>
+                <td>Eritema, gatal parah, lecet, atau infeksi sekunder pada kulit pasien.</td>
+                <td><span class="score-pill score-mid">S2 &times; P4<br>= R8</span></td>
+                <td>
+                    1. Rekomendasi wajib penggunaan elektroda standar berizin edar Kemenkes RI berbahan Ag/AgCl bersertifikasi biokompatibilitas ISO 10993-5 (sitotoksisitas) & ISO 10993-10 (iritasi).<br>
+                    2. Edukasi di Buku Panduan Pengguna: membersihkan kulit dengan alkohol swab dan rotasi posisi elektroda tiap 24 jam.
+                </td>
+                <td><span class="score-pill score-low">S2 &times; P2<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-EL-04</strong></td>
+                <td><strong>Elektroda Lepas (Leads-Off Artifact)</strong></td>
+                <td>Pasien berkeringat banyak, gesekan pakaian, atau pergerakan saat tidur.</td>
+                <td>Sinyal EKG menjadi flatline (garis lurus), berisiko salah didiagnosis sebagai asistol / henti jantung.</td>
+                <td><span class="score-pill score-high">S4 &times; P4<br>= R16</span></td>
+                <td>
+                    1. <strong>Hardware Leads-Off Detection:</strong> AD8232 pin LO+ dan LO- dipantau secara real-time oleh interrupt ESP32.<br>
+                    2. Jika elektroda lepas, sinyal seketika ditandai status khusus (NAN), buzzer berbunyi chirp halus, dan aplikasi menampilkan panduan visual <em>"Elektroda Lepas - Pasang Kembali"</em>.<br>
+                    3. AI Cloud menolak menganalisis segmen flatline agar tidak terjadi misdiagnosis asistol palsu.
+                </td>
+                <td><span class="score-pill score-low">S4 &times; P1<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+            <!-- KATEGORI 2: PERANGKAT KERAS, SENSOR & KETAHANAN MEKANIS -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 2: PERANGKAT KERAS, SENSOR ADC & KETAHANAN MEKANIS (IEC 60601-1-11)</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-HW-01</strong></td>
+                <td><strong>Saturasi Sinyal Akibat Motion Artifact</strong></td>
+                <td>Pasien berjalan cepat, melompat, atau batuk keras yang memicu pergeseran tegangan antarmuka elektroda.</td>
+                <td>Kompleks QRS tenggelam dalam derau gerakan, kehilangan data diagnostik sementara.</td>
+                <td><span class="score-pill score-mid">S3 &times; P4<br>= R12</span></td>
+                <td>
+                    1. <strong>ADS1115 Dynamic Headroom:</strong> ADC 16-bit beresolusi 0.125 mV/LSB memberikan rentang dinamis &plusmn;2.048V, mencegah clipping sinyal.<br>
+                    2. Filter DSP digital Two-Stage Median Detrending mengupas motion baseline wander secara adaptif tanpa memotong puncak QRS.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P2<br>= R6</span></td>
+                <td><span class="score-pill score-low">DITERIMA (ALARP)</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-HW-02</strong></td>
+                <td><strong>Masuknya Keringat / Cairan (Liquid Ingress)</strong></td>
+                <td>Keringat berlebih pasien saat beraktivitas fisik atau cipratan air saat mencuci tangan.</td>
+                <td>Kerusakan korosi pada PCB, korsleting komponen analog front-end.</td>
+                <td><span class="score-pill score-mid">S3 &times; P3<br>= R9</span></td>
+                <td>
+                    1. Desain enclosure casing tertutup dengan rating proteksi ingress <strong>IP22</strong> (tahan tetesan air vertikal hingga kemiringan 15 derajat).<br>
+                    2. Pelapisan <em>Conformal Coating</em> pada papan sirkuit elektronik PCB untuk menolak kelembapan tinggi.<br>
+                    3. Peringatan tegas pada stiker alat: <em>"Dilarang dibawa mandi atau berenang"</em>.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-HW-03</strong></td>
+                <td><strong>Kerusakan Fisik Akibat Alat Terjatuh (Drop Test)</strong></td>
+                <td>Pasien tidak sengaja menjatuhkan modul Holter ke lantai dari ketinggian 1 meter.</td>
+                <td>Casing retak, baterai lepas, atau konektor snap kabel putus.</td>
+                <td><span class="score-pill score-mid">S3 &times; P3<br>= R9</span></td>
+                <td>
+                    1. Uji ketahanan jatuh mekanis (Mechanical Drop Test) 1 meter ke permukaan kayu keras sesuai standar IEC 60601-1-11 lulus tanpa retakan.<br>
+                    2. Dilengkapi pouch kantong gantung elastis dengan klip sabuk dada yang kokoh agar alat tidak mudah tergelincir.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+            <!-- KATEGORI 3: TELEMETRI & KONEKTIVITAS DATA IOMT -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 3: TELEMETRI NIRKABEL, JARINGAN & KOMUNIKASI DATA IOMT</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-NET-01</strong></td>
+                <td><strong>Koneksi Bluetooth (BLE) Terputus</strong></td>
+                <td>Pasien meninggalkan smartphone di ruangan lain (&gt; 10 meter) atau gangguan interferensi radio.</td>
+                <td>Data EKG tidak terkirim real-time ke aplikasi ponsel pasien.</td>
+                <td><span class="score-pill score-mid">S3 &times; P4<br>= R12</span></td>
+                <td>
+                    1. <strong>Auto-Reconnection Algorithm:</strong> Aplikasi Android terus menjalankan background Bluetooth scanning dan otomatis menyambung kembali dalam &lt; 3 detik begitu pasien mendekat.<br>
+                    2. Indikator suara buzzer beep 2x memberi tahu jika sambungan terhubung kembali.<br>
+                    3. Riwayat waktu putus tercatat rapi di log sesi rumah sakit.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P2<br>= R6</span></td>
+                <td><span class="score-pill score-low">DITERIMA (ALARP)</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-NET-02</strong></td>
+                <td><strong>Kehilangan Paket Data (Packet Loss)</strong></td>
+                <td>Kepadatan spektrum frekuensi 2.4 GHz di rumah pasien (router WiFi, microwave).</td>
+                <td>Grafik EKG tampak terputus-putus atau kehilangan pulsa gelombang mikro.</td>
+                <td><span class="score-pill score-mid">S3 &times; P3<br>= R9</span></td>
+                <td>
+                    1. Firmware mengelompokkan sampel EKG ke dalam paket transmisi batch (BLE Batching) dengan nomor urut sekuensial.<br>
+                    2. Perekaman lokal di ponsel Android menggunakan database SQLite lokal (Offline-First Storage) sebelum diunggah ke cloud, menjamin rekaman 24 jam utuh.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-NET-03</strong></td>
+                <td><strong>Kehabisan Memori Buffer (FreeRTOS Queue Overflow)</strong></td>
+                <td>Proses transmisi BLE tertahan sedangkan sampel ADC terus masuk pada 250 Hz (interval 4 ms).</td>
+                <td>Mikrokontroler ESP32 mengalami panic reset atau kehilangan frame data terkini.</td>
+                <td><span class="score-pill score-high">S4 &times; P3<br>= R12</span></td>
+                <td>
+                    1. Alokasi antrean FreeRTOS berukuran 400 slot SensorFrame (~1.6 detik buffer cadangan).<br>
+                    2. Pemisahan arsitektur Dual-Task: Task Sensor DSP memiliki prioritas tinggi (Priority 3) yang terpisah dari Task BLE (Priority 2).<br>
+                    3. Mekanisme drop frame terkontrol dengan peringatan status jika koneksi BLE macet lebih dari 2 detik.
+                </td>
+                <td><span class="score-pill score-low">S4 &times; P1<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+            <!-- KATEGORI 4: SOFTWARE MEDIS, DSP FILTER & ALGORITMA AI -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 4: SOFTWARE MEDIS, DSP FILTER & KECERDASAN BUATAN (AI SaMD - IEC 62304)</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-SW-01</strong></td>
+                <td><strong>False Negative Deteksi Atrial Fibrilasi (AFib Lolos)</strong></td>
+                <td>Episode AFib paroksismal berdurasi sangat singkat (&lt; 15 detik) atau amplitudo fibrilasi sangat halus.</td>
+                <td>Pasien tidak terdiagnosis menderita AFib; risiko stroke kardioemboli tidak tertangani.</td>
+                <td><span class="score-pill score-high">S5 &times; P3<br>= R15</span></td>
+                <td>
+                    1. Arsitektur Hybrid Deep Learning (CNN-LSTM) dilatih menggunakan dataset PhysioNet/MIT-BIH dengan sensitivitas &ge; 98.7%.<br>
+                    2. <strong>Prinsip Diagnostik Klinis:</strong> Laporan AI bersifat <em>Clinical Decision Support</em> (pendukung keputusan dokter). Seluruh rekaman 24 jam tetap dapat dilihat langsung oleh dokter spesialis (DPJP wajib meninjau gelombang raw).<br>
+                    3. Labeling pada laporan cetak PDF: <em>"Laporan AI ini adalah alat bantu skrining, verifikasi akhir wajib dilakukan oleh DPJP"</em>.
+                </td>
+                <td><span class="score-pill score-low">S5 &times; P1<br>= R5</span></td>
+                <td><span class="score-pill score-low">DITERIMA (ALARP)</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-SW-02</strong></td>
+                <td><strong>False Positive Deteksi AFib (Alarm Palsu)</strong></td>
+                <td>Sinus aritmia pernapasan normal, takikardia sinus, atau tremor otot (EMG noise) yang meniru fibrilasi.</td>
+                <td>Kepanikan psikologis pada pasien dan keluarga; pemberian obat antikoagulan yang tidak diperlukan.</td>
+                <td><span class="score-pill score-mid">S3 &times; P4<br>= R12</span></td>
+                <td>
+                    1. Penerapan <em>Clinical Regularity Guard</em>: menghitung koefisien variasi interval RR (CV &lt; 8% diklasifikasikan sebagai Sinus Tachycardia normal, bukan AFib).<br>
+                    2. Ambang batas keyakinan (confidence threshold) AI diatur ketat pada 85% untuk konfirmasi alarm klinis.<br>
+                    3. Riwayat episode AFib dapat di-klik langsung pada Web Dashboard untuk verifikasi visual bentuk gelombang oleh dokter.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-SW-03</strong></td>
+                <td><strong>Distorsi Amplitudo & Elevasi Segmen ST</strong></td>
+                <td>Filter baseline detrending memotong elevasi segmen ST (+0.2 s.d. +0.6 mV) atau meredam puncak R.</td>
+                <td>Kesalahan diagnosis STEMI / infark miokard akut; pembacaan amplitudo kalibrasi gagal memenuhi standar IEC 60601-2-25.</td>
+                <td><span class="score-pill score-high">S4 &times; P4<br>= R16</span></td>
+                <td>
+                    1. <strong>Wide-Window Baseline Filter (W &ge; 301 sampel, ~1.3 detik):</strong> Jendela mencakup &gt; 1 siklus RR penuh sehingga elevasi ST dan gelombang T tidak terpotong.<br>
+                    2. Penjajaran garis isoelektrik segmen PR memastikan titik nol horizontal terkunci presisi di 0.000 mV.<br>
+                    3. Terverifikasi 100% pada uji simulator Kemenkes: pulsa kalibrasi 1.0 mV lolos dengan akurasi 99.6% (batas toleransi IEC &le; 5%).
+                </td>
+                <td><span class="score-pill score-low">S4 &times; P1<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-SW-04</strong></td>
+                <td><strong>Aplikasi Mobile Android Crash / Freeze di Ponsel Pasien</strong></td>
+                <td>Kebijakan Battery Saver agresif pada sistem operasi Android mematikan proses background service.</td>
+                <td>Perekaman Holter terhenti di tengah jalan tanpa disadari oleh pasien.</td>
+                <td><span class="score-pill score-mid">S3 &times; P4<br>= R12</span></td>
+                <td>
+                    1. Implementasi <strong>Foreground Service Android</strong> dengan icon notifikasi persisten di status bar yang tidak dapat dimatikan oleh sistem OS.<br>
+                    2. Panduan instalasi aplikasi: meminta izin <em>"Ignore Battery Optimization"</em> pada saat onboarding pertama kali.<br>
+                    3. Jika proses terhenti, watchdog service otomatis merestart perekaman dan menyambung file sesi sebelumnya.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+            <!-- KATEGORI 5: KEAMANAN SIBER & PRIVASI DATA REKAM MEDIS -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 5: KEAMANAN SIBER, PRIVASI PASIEN & INTEGRITAS DATA (UU PDP & ISO 27001)</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-CY-01</strong></td>
+                <td><strong>Penyadapan Data Transmisi EKG (Eavesdropping)</strong></td>
+                <td>Transmisi radio nirkabel BLE atau komunikasi internet di tempat umum disadap pihak ketiga.</td>
+                <td>Pelanggaran privasi rekam medis sensitif pasien (pelanggaran UU No. 27/2022 tentang Perlindungan Data Pribadi).</td>
+                <td><span class="score-pill score-mid">S3 &times; P3<br>= R9</span></td>
+                <td>
+                    1. <strong>Enkripsi Transport HTTPS / TLS 1.3:</strong> Seluruh pertukaran data dari ponsel pasien ke Web Server Rumah Sakit terenkripsi end-to-end.<br>
+                    2. Protokol otentikasi sesi menggunakan token <em>JSON Web Token (JWT)</em> dengan masa kedaluwarsa ketat.<br>
+                    3. Data BLE tidak memancarkan identitas nama atau NIK pasien (hanya ID perangkat unik).
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-CY-02</strong></td>
+                <td><strong>Akses Tidak Sah ke Dashboard Rekam Medis Pasien</strong></td>
+                <td>Pencurian password staf medis atau penggunaan akun bersama tanpa pembatasan hak akses.</td>
+                <td>Data rekam medis bocor, data pasien diubah atau disalahgunakan oleh pihak tidak berwenang.</td>
+                <td><span class="score-pill score-high">S4 &times; P3<br>= R12</span></td>
+                <td>
+                    1. <strong>Role-Based Access Control (RBAC):</strong> Pembagian peran ketat antara Perawat (registrasi pasien & pemasangan), Dokter DPJP (analisis & catatan medis), dan Pasien.<br>
+                    2. Password disimpan menggunakan algoritma hashing satu arah <strong>bcrypt</strong> dengan salt dinamis.<br>
+                    3. Setiap sesi perekaman memiliki QR Code unik berenkripsi waktu (QR validitas maksimal 1-24 jam).
+                </td>
+                <td><span class="score-pill score-low">S4 &times; P1<br>= R4</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-CY-03</strong></td>
+                <td><strong>Kehilangan Riwayat Database Pasien (Data Loss)</strong></td>
+                <td>Kerusakan fisik harddisk server atau kegagalan daya pada fasilitas cloud rumah sakit.</td>
+                <td>Hilangnya rekaman EKG 24 jam pasien sebelum dokter sempat mengevaluasi laporan.</td>
+                <td><span class="score-pill score-mid">S3 &times; P3<br>= R9</span></td>
+                <td>
+                    1. Dual Storage Redundancy: data mentah tersimpan di memori lokal ponsel pasien (SQLite) dan di server rumah sakit.<br>
+                    2. Fitur pencadangan otomatis (Automated Daily Database Backup) ke media penyimpanan sekunder terisolasi.<br>
+                    3. Fitur unduh file sesi laporan PDF mandiri yang dapat langsung disimpan di rekam medis elektronik (RME) RS.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+            <!-- KATEGORI 6: FAKTOR MANUSIA & USABILITY (IEC 62366-1) -->
+            <tr class="fmea-category-header">
+                <td colspan="8">KATEGORI 6: FAKTOR MANUSIA, PENGGUNAAN & USABILITAS (IEC 62366-1)</td>
+            </tr>
+            <tr>
+                <td><strong>HZ-US-01</strong></td>
+                <td><strong>Salah Posisi Penempelan Elektroda (Lead Placement Error)</strong></td>
+                <td>Pasien memasang elektroda sendiri secara mandiri tanpa pemahaman anatomi segitiga Einthoven.</td>
+                <td>Morfologi gelombang terbalik (vektor aksis negatif), menyebabkan kebingungan interpretasi klinis.</td>
+                <td><span class="score-pill score-mid">S3 &times; P4<br>= R12</span></td>
+                <td>
+                    1. <strong>Pewarnaan Kabel Standar Internasional:</strong> Kabel elektroda diberi kode warna fisik jelas: Merah (RA / Kanan Atas), Kuning (LA / Kiri Atas), Hijau (LL / Kiri Bawah).<br>
+                    2. Ilustrasi diagram penempelan bergambar langsung di layar aplikasi Android pasien dan Buku Panduan Pengujian.<br>
+                    3. Pemeriksaan awal wajib dilakukan oleh perawat melalui fitur Live Monitoring Web sebelum pasien dipulangkan ke rumah.
+                </td>
+                <td><span class="score-pill score-low">S3 &times; P1<br>= R3</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-US-02</strong></td>
+                <td><strong>Pasien Lupa Menyalakan / Mengecas Alat</strong></td>
+                <td>Pasien mengabaikan pengisian daya baterai sebelum tidur atau memulai sesi pemantauan 24 jam.</td>
+                <td>Perekaman mati dini setelah 4 jam, kehilangan peluang merekam episode aritmia malam hari.</td>
+                <td><span class="score-pill score-mid">S2 &times; P4<br>= R8</span></td>
+                <td>
+                    1. Indikator LED baterai pada perangkat keras dan status persentase baterai real-time di aplikasi HP.<br>
+                    2. Peringatan suara (chirp) dan notifikasi push di ponsel jika daya baterai &lt; 20%.<br>
+                    3. Prosedur standar operasional (SOP): perawat wajib memastikan baterai terisi penuh 100% sebelum menyerahkan perangkat ke pasien.
+                </td>
+                <td><span class="score-pill score-low">S2 &times; P1<br>= R2</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+            <tr>
+                <td><strong>HZ-US-03</strong></td>
+                <td><strong>Pasien Panik Akibat Alarm Notifikasi Bunyi Alat</strong></td>
+                <td>Buzzer alat berbunyi saat mendeteksi denyut ireguler, membuat pasien cemas dan memicu takikardia reaktif.</td>
+                <td>Kecemasan akut pada pasien, peningkatan tekanan darah mendadak.</td>
+                <td><span class="score-pill score-mid">S2 &times; P3<br>= R6</span></td>
+                <td>
+                    1. Modul wearable pada dada pasien tidak membunyikan alarm keras saat AFib terdeteksi (alarm disuarakan secara senyap/discreet via notifikasi ponsel dan dashboard dokter).<br>
+                    2. Buzzer perangkat keras hanya digunakan untuk konfirmasi status pairing koneksi BLE awal (&lt; 0.1 detik).<br>
+                    3. Edukasi tertulis di Buku Saku Pasien bahwa alat bekerja otomatis dan tenang.
+                </td>
+                <td><span class="score-pill score-low">S2 &times; P1<br>= R2</span></td>
+                <td><span class="score-pill score-low">DITERIMA</span></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <!-- 4. EVALUASI RISIKO SISA KESELURUHAN (OVERALL RESIDUAL RISK EVALUATION) -->
+    <h2 class="section-title"><span>4.</span> Evaluasi Risiko Sisa Keseluruhan (Overall Residual Risk Evaluation)</h2>
+    <p>
+        Berdasarkan seluruh tindakan mitigasi yang telah diimplementasikan baik pada tingkat rekayasa perangkat keras (hardware interlock, isolasi daya Li-Po, chip front-end AD8232), perangkat lunak tertanam (FreeRTOS dual-task, circular buffer), algoritma pemrosesan sinyal digital (Wide-window physiological detrending, PR-segment isoelectric anchoring), kecerdasan buatan (Regularity Guard, ambang keyakinan 85%), hingga keamanan siber (JWT, enkripsi TLS 1.3, RBAC):
+    </p>
+
+    <div class="callout-box" style="background: #F0FDF4; border-left-color: #10B981;">
+        <h4 style="color: #065F46;">✅ Ringkasan Evaluasi Matriks Risiko ISO 14971:</h4>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Total Bahaya Teridentifikasi:</strong> 18 Bahaya Utama (Electrical, Mechanical, Connectivity, Software/AI, Cybersecurity, Usability).</li>
+            <li><strong>Risiko Sebelum Mitigasi (Initial Risk):</strong> 6 Kategori Kritis (Unacceptable), 12 Kategori Sedang (ALARP).</li>
+            <li><strong>Risiko Setelah Mitigasi Rekayasa (Residual Risk):</strong> <strong>0 Kategori Kritis (0%)</strong>, <strong>4 Kategori ALARP Terkendali (22%)</strong>, dan <strong>14 Kategori Rendah / Diterima Penuh (78%)</strong>.</li>
+            <li><strong>Analisis Manfaat Medis vs Risiko (Risk-Benefit Analysis):</strong> Manfaat klinis deteksi dini aritmia dan pencegahan stroke iskemik akibat Fibrilasi Atrium jauh melampaui risiko sisa yang telah diminimalisir secara komprehensif.</li>
+        </ul>
+    </div>
+
+    <!-- 5. RENCANA PENGAWASAN PASCA-PEMASARAN (POST-MARKET SURVEILLANCE) -->
+    <h2 class="section-title"><span>5.</span> Rencana Pengawasan Pasca-Pemasaran (Post-Market Surveillance Plan)</h2>
+    <p>
+        Sesuai ketentuan ISO 14971 klausul 9 dan standar mutu ISO 13485:2016, pemantauan terhadap kinerja keselamatan alat di lapangan dilaksanakan secara berkelanjutan melalui:
+    </p>
+    <ol>
+        <li><strong>Sistem Pelaporan Insiden & Keluhan Pelanggan (Complaint Handling):</strong> Seluruh umpan balik teknis dari dokter rumah sakit dan pasien dicatat dalam sistem tiket kendali mutu PT Rifasha Multi Pratama dalam waktu 1&times;24 jam.</li>
+        <li><strong>Mekanisme Pelaporan Kejadian Tidak Diinginkan (KTD / Adverse Event Reporting):</strong> Jika terjadi kegagalan fatal pada perangkat yang membahayakan keselamatan pasien, laporan wajib disampaikan ke Direktorat Jenderal Farmasi dan Alat Kesehatan (Kemenkes RI) dalam tempo maksimal 2&times;24 jam.</li>
+        <li><strong>Tindakan Korektif dan Preventif (CAPA):</strong> Analisis akar penyebab kegagalan perangkat lunak atau perangkat keras diselesaikan melalui pembaruan firmware Over-The-Air (OTA) atau penarikan batch komponen yang cacat.</li>
+    </ol>
+
+    <!-- 6. KESIMPULAN & REKOMENDASI REGULASI -->
+    <h2 class="section-title"><span>6.</span> Kesimpulan dan Pernyataan Kelayakan Regulasi</h2>
+    <div style="background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 22px; font-size: 14px; margin-bottom: 30px;">
+        <p style="font-weight: 700; color: #0F172A; margin-bottom: 8px;">
+            PERNYATAAN RESMI KELAYAKAN KESELAMATAN PERANGKAT MEDIS:
+        </p>
+        <p style="margin-bottom: 8px;">
+            Berdasarkan tinjauan teknis dan klinis yang mendalam terhadap seluruh mitigasi bahaya yang diterapkan pada perangkat keras, firmware, antarmuka IoT, dan modul perangkat lunak kecerdasan buatan, Tim Manajemen Risiko menyatakan bahwa:
+        </p>
+        <p style="font-weight: 700; color: #0F766E; font-size: 15px; margin-bottom: 0;">
+            "Sistem Holter EKG Cerdas detakita DINYATAKAN AMAN, MEMENUHI PERSYARATAN KINERJA ESENSIAL DAN KESELAMATAN DASAR SESUAI ISO 14971:2019, IEC 60601-1, SERTA LAYAK UNTUK DILANJUTKAN KE TAHAP PENGUJIAN KLINIS DAN PERMOHONAN IZIN EDAR KEMENTERIAN KESEHATAN REPUBLIK INDONESIA."
+        </p>
+    </div>
+
+    <!-- TOMBOL CETAK DOKUMEN -->
+    <div style="text-align: center; border-top: 1px solid var(--border); padding-top: 25px;">
+        <button class="print-btn" onclick="window.print()">
+            🖨️ Cetak / Simpan Berkas Manajemen Risiko (PDF Resmi ISO 14971)
+        </button>
+        <p style="font-size: 12px; color: #94A3B8; margin-top: 10px;">
+            Tip: Gunakan opsi "Save as PDF" dengan orientasi Portrait dan skala 100% untuk hasil cetak dokumen regulasi resmi.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

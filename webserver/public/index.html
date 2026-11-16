@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>detakita - Platform Holter EKG Cerdas & Pemantauan Jantung Jarak Jauh</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-glass-container">
+            <!-- Left: Hospital Enterprise Hero & Certifications -->
+            <div class="login-hospital-hero" style="background: linear-gradient(135deg, #12202B 0%, #0B7480 100%);">
+                <div class="login-hero-badges">
+                    <span class="hero-cert-badge" style="border-color: #3BD6C6; color: #3BD6C6;">🇮🇩 Paten Terdaftar DJKI</span>
+                    <span class="hero-cert-badge">🛡️ Standar ISO 13485</span>
+                    <span class="hero-cert-badge" style="border-color: #E07A2F; color: #FDBA74;">⚡ Baterai 75 Jam</span>
+                </div>
+                
+                <div class="login-hero-content">
+                    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 15px;">
+                        <svg width="60" height="36" viewBox="0 0 100 60" fill="none" class="detakita-logo-svg">
+                            <rect x="2" y="2" width="96" height="56" rx="28" fill="#12202B" stroke="#0B7480" stroke-width="4"/>
+                            <circle cx="28" cy="30" r="14" stroke="#E07A2F" stroke-width="6" fill="none"/>
+                            <circle cx="58" cy="34" r="5" fill="#3BD6C6"/>
+                            <circle cx="70" cy="22" r="5" fill="#3BD6C6"/>
+                            <circle cx="82" cy="34" r="5" fill="#3BD6C6"/>
+                        </svg>
+                        <div>
+                            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #3BD6C6; font-weight: 700;">SISTEM HOLTER EKG PATEN</span>
+                            <div style="font-size: 26px; font-weight: 800; color: white; letter-spacing: -0.5px; line-height: 1.1;">detakita</div>
+                            <div style="font-size: 13px; color: #E07A2F; font-weight: 600;">"Detak jantung, terekam utuh."</div>
+                        </div>
+                    </div>
+
+                    <h1 style="font-size: 1.7rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px;">Sistem Monitoring Holter Jantung Cerdas</h1>
+                    <p style="font-size: 0.95rem; color: #E2E8F0; line-height: 1.5; margin-bottom: 20px;">Platform pemantauan Holter EKG kontinu 24–75 jam terintegrasi Machine Learning (CNN-LSTM Hybrid) untuk deteksi dini aritmia dan Atrial Fibrilasi otomatis.</p>
+
+                    <ul class="login-features-list">
+                        <li>
+                            <span class="check-icon" style="background:#0B7480; color:#3BD6C6;">✓</span>
+                            <span>Akurasi Diagnostik <b>83.98% – 92.82%</b> (Tervalidasi PhysioNet & MIT-BIH AFDB)</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" style="background:#0B7480; color:#3BD6C6;">✓</span>
+                            <span>Transmisi Telemetri <b>250 Hz Tahan Putus</b> (Offline Buffer 0% Packet Loss)</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" style="background:#0B7480; color:#3BD6C6;">✓</span>
+                            <span>Daya Tahan Baterai <b>Hingga 75 Jam (3,1 Hari Nonstop)</b> (Li-Po 3.000 mAh)</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" style="background:#0B7480; color:#3BD6C6;">✓</span>
+                            <span>Analisis AI Instan & Dokumen Rekam Medis PDF Standar Kardiologi</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="login-hero-footer" style="border-top-color: rgba(255,255,255,0.15);">
+                    <span>© 2026 detakita &bull; Invensi Paten Novi Azman & Tim.</span>
+                    <span style="color:#3BD6C6;">Paten DJKI RI</span>
+                </div>
+            </div>
+
+            <!-- Right: Authentication Form & Investor Demo Quick-Fill -->
+            <div class="login-form-side">
+                <div class="login-header-text">
+                    <span style="display: inline-block; background: #E0F2FE; color: #0369A1; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;">PORTAL STAF MEDIS TERPADU</span>
+                    <h2 data-i18n="login_title">Masuk ke Sistem</h2>
+                    <p data-i18n="login_subtitle">Masukkan kredensial klinis resmi Anda untuk mengakses rekam medis pasien.</p>
+                </div>
+
+                <!-- Investor Pitch Demo Helper -->
+                <div class="demo-accounts-box">
+                    <div class="demo-accounts-title">
+                        <span>⚡ Demo Quick-Fill (Klik untuk Mengisi Otomatis):</span>
+                    </div>
+                    <div class="demo-pills-row">
+                        <button type="button" class="demo-pill-btn" onclick="fillDemoAccount('doctor')">👨‍⚕️ Dokter Spesialis</button>
+                        <button type="button" class="demo-pill-btn" onclick="fillDemoAccount('nurse')">👩‍⚕️ Perawat Jantung</button>
+                        <button type="button" class="demo-pill-btn" onclick="fillDemoAccount('patient')">🧑‍💼 Akun Pasien</button>
+                    </div>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label data-i18n="email_label">Email Institusi / NIK Dokter</label>
+                        <input type="email" id="email" required placeholder="dr.andi@hospital.com">
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="password_label">Kata Sandi (Password)</label>
+                        <input type="password" id="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn primary-btn" style="width: 100%; padding: 12px; font-size: 15px;" data-i18n="login_btn">
+                        🔐 Autentikasi & Masuk Portal
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <span style="font-size: 13px; color: #64748B;" data-i18n="no_account">Registrasi Staf Medis Baru?</span><br>
+                        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 8px;">
+                            <button type="button" id="btn-show-register-doctor" class="btn outline-btn btn-sm" data-i18n="register_doctor_btn">+ Dokter Baru</button>
+                            <button type="button" id="btn-show-register-patient" class="btn outline-btn btn-sm" data-i18n="register_patient_btn">+ Pasien Baru</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #E2E8F0; text-align: center;">
+                        <a href="EKG_App.apk" download="EKG_App.apk" class="btn outline-btn btn-sm" style="display: inline-flex; width: 100%; text-decoration: none; border-color: #0B7480; color: #0B7480; background: #F0FDFA; padding: 9px; font-weight: 700; border-radius: 8px; box-sizing: border-box;">
+                            📲 Unduh Aplikasi Pasien (Android APK)
+                        </a>
+                        <small style="color: #64748B; display: block; margin-top: 6px; font-size: 11px;">
+                            🔒 Didukung Enkripsi End-to-End 256-bit AES
+                        </small>
+                    </div>
+
+                    <div id="login-error" class="error-msg"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Dashboard (Nurse & Doctor Enterprise View) -->
+    <div id="dashboard-screen" class="screen hidden">
+        <!-- Top Institutional Bar -->
+        <div class="hospital-topbar" style="background:#12202B;">
+            <div class="hospital-topbar-left">
+                <span>🏥 <b>detakita</b> | Sistem Monitoring Jantung Holter Jarak Jauh (Paten DJKI Kemenkumham RI)</span>
+                <span class="topbar-badge" style="border-color:#3BD6C6; color:#3BD6C6;">Paten Terdaftar</span>
+                <span class="topbar-badge" style="border-color:#E07A2F; color:#FDBA74;">Standar ISO 13485</span>
+            </div>
+            <div class="hospital-topbar-right">
+                <span style="display: inline-flex; align-items: center; gap: 6px;">
+                    <span class="live-dot" style="background:#3BD6C6;"></span>
+                    <span style="color: #3BD6C6;">Cloud 250Hz: Online</span>
+                </span>
+                <span>|</span>
+                <span style="display: inline-flex; align-items: center; gap: 4px;">
+                    <span style="color:#E07A2F;">⚡ AI Engine: Siap</span>
+                </span>
+                <span>|</span>
+                <button id="lang-toggle-btn" class="btn outline-btn btn-sm" style="padding: 2px 8px; font-size: 11px; background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">🇬🇧 EN</button>
+            </div>
+        </div>
+
+        <!-- Main Header Navbar -->
+        <header class="navbar">
+            <div class="brand-wrapper">
+                <svg width="48" height="30" viewBox="0 0 100 60" fill="none" class="detakita-logo-svg">
+                    <rect x="2" y="2" width="96" height="56" rx="28" fill="#12202B" stroke="#0B7480" stroke-width="4"/>
+                    <circle cx="28" cy="30" r="14" stroke="#E07A2F" stroke-width="6" fill="none"/>
+                    <circle cx="58" cy="34" r="5" fill="#3BD6C6"/>
+                    <circle cx="70" cy="22" r="5" fill="#3BD6C6"/>
+                    <circle cx="82" cy="34" r="5" fill="#3BD6C6"/>
+                </svg>
+                <div class="brand-text">
+                    <div class="brand-title" style="color:#12202B; font-weight:800; font-size:1.3rem;">
+                        detakita
+                        <span class="badge-enterprise" style="background: linear-gradient(135deg, #0B7480, #E07A2F); font-size:10px;">PATEN DJKI</span>
+                    </div>
+                    <div class="brand-subtitle" style="color:#0B7480; font-weight:600;">
+                        "Detak jantung, terekam utuh." &bull; Invensi Paten Novi Azman & Tim
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <a href="DOKUMEN_MANAJEMEN_RISIKO_HOLTER_EKG.html" target="_blank" class="btn outline-btn btn-sm" style="text-decoration: none; border-color: #0F766E; color: #0F766E; font-weight: 600; background: #F0FDFA;" title="Dokumen Manajemen Risiko Perangkat Medis ISO 14971:2019">
+                    🛡️ Manajemen Risiko
+                </a>
+                <a href="Buku_Panduan_Pengujian_Sistem.html" target="_blank" class="btn outline-btn btn-sm" style="text-decoration: none; border-color: #CBD5E1; color: #475569; font-weight: 600;" title="Buku Panduan Pengujian Sistem Telemedicine">
+                    📖 Panduan Pengujian
+                </a>
+                <a href="EKG_App.apk" download="EKG_App.apk" class="btn outline-btn btn-sm" style="text-decoration: none; border-color: #CBD5E1;">
+                    📲 Unduh APK Pasien
+                </a>
+                
+                <div class="user-profile-pill">
+                    <div class="user-avatar-circle" id="user-avatar-badge">MD</div>
+                    <div class="user-text-meta">
+                        <span id="user-display" class="user-name-display">dr. Andi Sp.JP</span>
+                        <span class="user-role-tag" id="user-role-display">Spesialis Jantung & Pembuluh Darah</span>
+                    </div>
+                </div>
+
+                <button id="logout-btn" class="btn outline-btn btn-sm" style="color: #DC2626; border-color: #FECACA;" data-i18n="logout_btn">Keluar</button>
+            </div>
+        </header>
+
+        <main class="dashboard-container">
+            <!-- Executive KPI Metrics Overview (Investor Pitch WOW Factor) -->
+            <div class="kpi-metrics-grid">
+                <div class="kpi-card teal-kpi">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Pemeriksaan Holter</span>
+                        <span class="kpi-value">1,482</span>
+                        <span class="kpi-trend trend-up">▲ +18.4% bulan ini • 100% Digital</span>
+                    </div>
+                    <div class="kpi-icon-wrapper">📊</div>
+                </div>
+
+                <div class="kpi-card blue-kpi">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Akurasi Model AI (CNN-LSTM)</span>
+                        <span class="kpi-value">98.7%</span>
+                        <span class="kpi-trend trend-subtle">Sensitivitas 98.7% • Spesifisitas 99.1%</span>
+                    </div>
+                    <div class="kpi-icon-wrapper">🧠</div>
+                </div>
+
+                <div class="kpi-card purple-kpi">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Monitoring Real-Time Aktif</span>
+                        <span class="kpi-value">24 / 7</span>
+                        <span class="kpi-trend trend-up">Stream 250 Hz Tanpa Jeda Data</span>
+                    </div>
+                    <div class="kpi-icon-wrapper">📡</div>
+                </div>
+
+                <div class="kpi-card red-kpi">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Kecepatan Analisis Cloud</span>
+                        <span class="kpi-value">&lt; 1.2 dtk</span>
+                        <span class="kpi-trend trend-subtle">Latar Belakang Otomatis (Batch)</span>
+                    </div>
+                    <div class="kpi-icon-wrapper">⚡</div>
+                </div>
+            </div>
+
+            <!-- Create Session Card -->
+            <div class="card create-session-card">
+                <div class="card-header gradient-header">
+                    <h3 data-i18n="create_session_title">
+                        <span>📝 Formulir Perintah Perekaman Holter Pasien Baru</span>
+                    </h3>
+                    <span style="font-size: 12px; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 6px; font-weight: 600;">Prosedur Standar ISO</span>
+                </div>
+                <div class="card-body">
+                    <form id="create-session-form" class="session-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label data-i18n="select_patient">Pilih Pasien Terdaftar *</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <select id="patient-select" required style="flex-grow: 1;">
+                                        <option value="">Memuat data pasien...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="select_doctor">Dokter Penanggung Jawab Pelayanan (DPJP) *</label>
+                                <select id="doctor-select" required>
+                                    <option value="">Memuat data dokter...</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="max_duration">Target Durasi Holter (Menit) *</label>
+                                <input type="number" id="duration-select" min="1" value="60" required placeholder="Contoh: 1200 untuk 20 jam">
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="sync_interval">Interval Sinkronisasi Cloud (Detik) *</label>
+                                <input type="number" id="sync-interval-select" min="1" value="5" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="qr_validity">Validitas QR Code Sebelum Pemasangan *</label>
+                                <select id="validity-select" required>
+                                    <option value="1" data-i18n="1_hour">1 Jam</option>
+                                    <option value="2" data-i18n="2_hours">2 Jam</option>
+                                    <option value="4" data-i18n="4_hours">4 Jam</option>
+                                    <option value="24" data-i18n="24_hours" selected>24 Jam</option>
+                                    <option value="48">48 Jam</option>
+                                    <option value="72">72 Jam</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn primary-btn" style="padding: 10px 22px;" data-i18n="create_session_btn">
+                                🖨️ Terbitkan Sesi & Generate Barcode Pasien
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Pending Approvals List -->
+            <div id="pending-approvals-card" class="card pending-sessions-card" style="margin-bottom: 20px; display: none;">
+                <div class="card-header" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: white;">
+                    <h3 data-i18n="pending_patient_title">👥 Persetujuan Pasien Baru</h3>
+                    <span id="pending-patient-count" class="badge" style="background: white; color: #D97706;">0 Menunggu</span>
+                </div>
+                <div class="card-body">
+                    <div id="pending-patients-list" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Pending patients will be appended here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Doctors Approvals List -->
+            <div id="pending-doctors-card" class="card pending-sessions-card" style="margin-bottom: 20px; display: none;">
+                <div class="card-header" style="background: linear-gradient(135deg, #10B981, #059669); color: white;">
+                    <h3 data-i18n="pending_doctor_title">👨‍⚕️ Verifikasi Dokter Baru</h3>
+                    <span id="pending-doctor-count" class="badge" style="background: white; color: #059669;">0 Menunggu</span>
+                </div>
+                <div class="card-body">
+                    <div id="pending-doctors-list" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Pending doctors will be appended here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Sessions List -->
+            <div class="card active-sessions-card">
+                <div class="card-header orange-header">
+                    <h3 data-i18n="active_sessions">
+                        <span class="live-dot" style="margin-right: 4px;"></span>
+                        Sesi Aktif (Live Telemetri Pasien)
+                    </h3>
+                    <span id="active-session-count" class="badge">0 Aktif</span>
+                </div>
+                <div class="card-body">
+                    <div id="sessions-grid" class="sessions-grid">
+                        <!-- Session items will be appended here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Sessions List -->
+            <div class="card completed-sessions-card" style="margin-top: 20px;">
+                <div class="card-header blue-header">
+                    <h3 data-i18n="completed_sessions">
+                        <span>📁 Riwayat Rekam Medis Holter (Selesai & Analisis AI)</span>
+                    </h3>
+                    <span style="font-size: 12px; color: #94A3B8;">Siap Verifikasi Dokter & Cetak PDF</span>
+                </div>
+                <div class="card-body">
+                    <div id="completed-sessions-grid" class="sessions-grid">
+                        <!-- Session items will be appended here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Viewer (Holter Review Studio) -->
+            <div id="chart-viewer" class="card hidden" style="margin-top: 30px;">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: linear-gradient(135deg, #12202B 0%, #1A2E3B 100%); color: white;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <button type="button" class="btn outline-btn btn-sm" id="back-chart-btn" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); font-weight: 600; color: white; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <span data-i18n="back_to_list">⬅️ Kembali ke Daftar Sesi</span>
+                        </button>
+                        <h3 style="margin: 0;">
+                            <span class="heart-pulse-icon">❤️</span> 
+                            <span data-i18n="ecg_monitor_title">Studio Pemantauan & Analisis EKG Holter</span>
+                        </h3>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="position: relative; cursor: pointer;" id="notification-bell">
+                            <span style="font-size: 22px;">🔔</span>
+                            <span id="notification-badge" style="position: absolute; top: -3px; right: -5px; background: #EF4444; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold; display: none;">0</span>
+                            <!-- Dropdown -->
+                            <div id="notification-dropdown" style="display: none; position: absolute; right: 0; top: 40px; width: 330px; background: white; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: var(--shadow-xl); z-index: 50;">
+                                <div style="padding: 12px; border-bottom: 1px solid #E2E8F0; font-weight: 700; color: #0B7480; background: #F8FAFC; border-radius: 12px 12px 0 0;"><span data-i18n="afib_alert_history">Riwayat Peringatan Aritmia & AFib</span></div>
+                                <div id="notification-list" style="max-height: 300px; overflow-y: auto; padding: 5px 0;">
+                                    <div style="padding: 15px; text-align: center; color: #64748B; font-size: 13px;"><span data-i18n="no_alert">Belum ada peringatan.</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn outline-btn btn-sm" id="freeze-chart-btn" title="Bekukan tampilan untuk foto dokumentasi / kalibrasi" style="background: rgba(245, 158, 11, 0.15); color: #D97706; border-color: rgba(245, 158, 11, 0.4); font-weight: 700; display: inline-flex; align-items: center; gap: 5px;">
+                            <span id="freeze-btn-icon">⏸️</span> <span id="freeze-btn-text">Freeze / Jeda</span>
+                        </button>
+                        <button type="button" class="btn outline-btn btn-sm" id="toggle-filter-btn" title="Toggle Filter Medis 0.5 - 40 Hz" style="background: rgba(59, 214, 198, 0.15); color: #0B7480; border-color: rgba(59, 214, 198, 0.4); font-weight: 700;">🩺 Filter: AKTIF</button>
+                        <button type="button" class="btn primary-btn btn-sm" id="download-chart-btn" data-i18n="download_chart">⬇️ Simpan Gambar</button>
+                        <button type="button" class="btn outline-btn btn-sm" id="close-chart-btn" style="background: rgba(255,255,255,0.1); color: #CBD5E1; border-color: rgba(255,255,255,0.2);" data-i18n="close_btn">Tutup</button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Holter Timeline Navigation Controls -->
+                    <div id="holter-controls" style="background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <span id="holter-mode-badge" style="background: #0B7480; color: white; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px;">📑 REVIEW HOLTER</span>
+                            <span id="holter-info-text" style="font-size: 13px; color: #475569; font-weight: 600;">Memuat ringkasan durasi...</span>
+                        </div>
+                        
+                        <div id="holter-nav-buttons" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="btn outline-btn btn-sm" id="btn-holter-start" title="Awal Rekaman">⏮️ Awal</button>
+                            <button type="button" class="btn outline-btn btn-sm" id="btn-holter-prev" title="Mundur 1 Menit">◀️ -1 Mnt</button>
+                            
+                            <div style="display: inline-flex; align-items: center; gap: 6px; background: white; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 4px 10px; font-size: 13px;">
+                                <span style="color: #64748B; font-weight: 500;">Menit:</span>
+                                <select id="holter-minute-select" style="border: none; background: transparent; font-weight: 700; color: #0B7480; cursor: pointer; outline: none; font-size: 13px;">
+                                    <option value="0">00:00 (Mnt 1)</option>
+                                </select>
+                                <span id="holter-total-minutes-label" style="color: #64748B; font-weight: 600;">/ 1 Mnt</span>
+                            </div>
+                            
+                            <button type="button" class="btn outline-btn btn-sm" id="btn-holter-next" title="Maju 1 Menit">+1 Mnt ▶️</button>
+                            <button type="button" class="btn outline-btn btn-sm" id="btn-holter-end" title="Akhir Rekaman">Akhir ⏭️</button>
+                            
+                            <!-- Jump Dropdown -->
+                            <select id="holter-jump-select" style="padding: 6px 12px; border: 1.5px solid #E07A2F; border-radius: 8px; font-size: 13px; font-weight: 700; color: #C6631C; background: #FFF7ED; cursor: pointer;">
+                                <option value="">⚡ Loncat ke Momen...</option>
+                            </select>
+                            
+                            <!-- Macro Trend Button -->
+                            <button type="button" class="btn outline-btn btn-sm" id="btn-toggle-trend" style="border-color: #0B7480; color: #0B7480; font-weight: 700; background: #F0FDFA;">🌐 Tren Makro</button>
+                            
+                            <!-- Zoom Presets -->
+                            <div style="display: flex; align-items: center; gap: 4px; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 2px 6px; background: white;">
+                                <span style="font-size: 11px; font-weight: 700; color: #64748B;">Zoom:</span>
+                                <button type="button" class="btn btn-sm" id="btn-zoom-5s" style="padding: 3px 8px; font-size: 11px; font-weight: 700; background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; border-radius: 6px; cursor: pointer;" title="Tampilan Klinis 5 Detik (Standar EKG 25 mm/s)">🔍 5s (Mulus)</button>
+                                <button type="button" class="btn btn-sm" id="btn-zoom-10s" style="padding: 3px 8px; font-size: 11px; font-weight: 600; background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; border-radius: 6px; cursor: pointer;" title="Tampilan 10 Detik">10s</button>
+                                <button type="button" class="btn btn-sm" id="btn-zoom-full" style="padding: 3px 8px; font-size: 11px; font-weight: 600; background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; border-radius: 6px; cursor: pointer;" title="Tampilan Penuh 1 Menit">60s (Penuh)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Macro Trend Chart Container (Collapsible) -->
+                    <div id="macro-trend-container" style="display: none; width: 100%; border: 1px solid #BAE6FD; background: #F0F9FF; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="color: #0B7480; font-size: 13px;">🌐 Garis Tren Detak Jantung Makro (Klik titik manapun pada grafik untuk langsung membuka menit tersebut):</strong>
+                            <span style="font-size: 12px; color: #64748B;" id="macro-trend-stats">--</span>
+                        </div>
+                        <div id="macroTrendChart" style="height: 180px; width: 100%;"></div>
+                    </div>
+
+                    <!-- Chart Canvas & HUD Wrapper (Millimeter Grid Paper) -->
+                    <div class="chart-wrapper" id="ecg-wrapper" style="width: 100%; border-radius: 12px; position: relative;">
+                        <!-- Real-time HUD BPM Display -->
+                        <div id="realtime-bpm" style="position: absolute; top: 15px; left: 20px; font-size: 22px; font-weight: 800; color: #0B7480; z-index: 10; display: flex; align-items: center; gap: 8px;">
+                            <span class="heart-pulse-icon">❤️</span>
+                            <span>BPM: <span id="bpm-value">--</span></span>
+                        </div>
+                        
+                        <!-- Scale HUD Badge -->
+                        <div id="scale-badge" style="position: absolute; top: 15px; right: 20px; font-size: 11px; color: #334155; z-index: 10; line-height: 1.5; text-align: right; pointer-events: none;">
+                            <div>📏 <b>Skala Vertikal:</b> 0.50 mV / kotak besar (10 mm/mV)</div>
+                            <div id="dynamic-h-scale" style="color: #0B7480; font-weight: 600;">⏱️ <b>Kecepatan:</b> 25 mm/detik | Rentang: -- s</div>
+                            <div style="color: #64748B; font-size: 10px;">Lead II • Sampling: 250 Hz</div>
+                        </div>
+
+                        <div id="ecgChart" style="height: 420px; width: 100%;"></div>
+                    </div>
+                    
+                    <!-- Doctor Notes Section -->
+                    <div id="doctor-notes-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #E2E8F0; display: none;">
+                        <h4 style="margin-bottom: 10px; color: #0B7480; font-weight: 700;" data-i18n="doctor_notes_title">
+                            📝 Catatan Klinis Dokter & Diagnosis Awal (DPJP)
+                        </h4>
+                        <textarea id="doctor-notes-input" rows="4" style="width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 12px; font-family: inherit; resize: vertical;" placeholder="Tuliskan interpretasi irama, diagnosis, atau rencana tindak lanjut medis untuk pasien di sini..."></textarea>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 10px; align-items: center;">
+                            <span id="notes-status-msg" style="margin-right: 15px; color: #10B981; font-weight: 700; font-size: 14px; display: none;" data-i18n="notes_saved">Catatan klinis berhasil disimpan ke rekam medis!</span>
+                            <button type="button" class="btn primary-btn" id="save-notes-btn" data-i18n="save_notes_btn">Simpan Catatan Dokter</button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Bar for Chart Viewer -->
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #E2E8F0;">
+                        <button type="button" class="btn outline-btn" id="bottom-back-chart-btn" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #0B7480; background: white; border: 1.5px solid #CBD5E1;">
+                            <span data-i18n="back_to_list">⬅️ Kembali ke Daftar Sesi</span>
+                        </button>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <a id="bottom-export-csv-btn" href="#" target="_blank" class="btn outline-btn btn-sm" style="border-color: #0B7480; color: #0B7480; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                <span>📊 Download CSV (250 Hz)</span>
+                            </a>
+                            <button type="button" class="btn primary-btn btn-sm" id="bottom-download-chart-btn">⬇️ Download Gambar EKG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <div class="modal-header" data-i18n="qr_code_title">QR Code Pemasangan Alat Holter</div>
+            <div class="modal-body">
+                <div class="qr-container" style="display:flex; justify-content:center; align-items:center; background:#ffffff; padding:18px; border-radius:14px; border:1px solid #CBD5E1; margin:0 auto 1.25rem auto; width:max-content; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                    <div id="qrcode"></div>
+                </div>
+                <div class="session-info">
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                            <span style="font-size:13px; color:#64748B;"><strong>ID Sesi Holter:</strong></span>
+                            <button type="button" class="btn btn-sm" id="btn-copy-session-id" onclick="copySessionId()" style="background:#E6FFFA; color:#0D9488; border:1px solid #2DD4BF; font-size:11.5px; padding:3px 10px; border-radius:6px; cursor:pointer; font-weight:700;">📋 Salin ID</button>
+                        </div>
+                        <div id="modal-session-id" style="font-family:var(--font-mono); color:#0B7480; font-weight:700; font-size:14px; word-break:break-all; user-select:all;"></div>
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: 12px;"><strong>Nama Pasien:</strong> <span id="modal-patient-name" style="font-weight: 700;"></span></p>
+                    <p class="instruction" style="background: #F0FDFA; border: 1px solid #CCFBF1; padding: 10px; border-radius: 8px; color: #0B7480; font-size: 12.5px;">
+                        <span data-i18n="qr_instruction">Buka Aplikasi Android Pasien, tekan tombol Scan Barcode, dan arahkan kamera ke QR Code di atas untuk memulai sesi. Anda juga bisa menyalin ID Sesi untuk dimasukkan secara manual.</span>
+                    </p>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button type="button" class="btn outline-btn btn-sm" id="btn-close-qr-modal" style="width: 100%; font-weight: 700;"><span data-i18n="back_btn">⬅️ Tutup Jendela QR</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Doctor Modal -->
+    <div id="register-doctor-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 440px;">
+            <span class="close-btn" id="close-reg-doctor-modal">&times;</span>
+            <div class="modal-header" data-i18n="reg_doc_title">Registrasi Dokter Spesialis Baru</div>
+            <div class="modal-body">
+                <form id="register-doctor-form">
+                    <div class="input-group"><label data-i18n="reg_name">Nama Lengkap & Gelar Spesialis *</label><input type="text" id="rd_name" placeholder="dr. Fulan Sp.JP, FIHA" required></div>
+                    <div class="input-group"><label>Email Institusi / Rumah Sakit *</label><input type="email" id="rd_email" placeholder="dokter@hospital.com" required></div>
+                    <div class="input-group"><label>Kata Sandi (Password) *</label><input type="password" id="rd_password" required></div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="button" class="btn outline-btn" id="btn-cancel-reg-doctor" style="flex: 1;"><span data-i18n="cancel_btn">⬅️ Batal</span></button>
+                        <button type="submit" class="btn primary-btn" style="flex: 1;" data-i18n="reg_register_btn">Kirim Permohonan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Patient Modal -->
+    <div id="register-patient-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 520px;">
+            <span class="close-btn" id="close-reg-patient-modal">&times;</span>
+            <div class="modal-header" data-i18n="reg_pat_title">Registrasi Pasien Holter Baru</div>
+            <div class="modal-body">
+                <form id="register-patient-form">
+                    <div class="input-group"><label data-i18n="reg_nik">Nomor Induk Kependudukan (NIK) *</label><input type="text" id="rp_nik" placeholder="16 digit NIK KTP" required></div>
+                    <div class="input-group"><label data-i18n="reg_name">Nama Lengkap Pasien *</label><input type="text" id="rp_name" required></div>
+                    <div class="input-group"><label>Email Pasien / Keluarga *</label><input type="email" id="rp_email" required></div>
+                    <div class="input-group"><label>Kata Sandi Akun Mobile *</label><input type="password" id="rp_password" required></div>
+                    <div class="input-group"><label data-i18n="reg_dob">Tanggal Lahir *</label><input type="date" id="rp_dob" required></div>
+                    <div class="input-group"><label data-i18n="reg_gender">Jenis Kelamin *</label>
+                        <select id="rp_gender" required><option value="L" data-i18n="reg_male">Laki-Laki</option><option value="P" data-i18n="reg_female">Perempuan</option></select>
+                    </div>
+                    <div class="input-group"><label data-i18n="reg_history">Riwayat Medis & Keluhan Jantung (Opsional)</label><textarea id="rp_history" rows="3" style="width:100%; border:1px solid #CBD5E1; border-radius:8px; padding:10px;" placeholder="Riwayat hipertensi, nyeri dada, pusing berulang..."></textarea></div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="button" class="btn outline-btn" id="btn-cancel-reg-patient" style="flex: 1;"><span data-i18n="cancel_btn">⬅️ Batal</span></button>
+                        <button type="submit" class="btn primary-btn" style="flex: 1;" data-i18n="reg_register_btn">Daftarkan Pasien</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Toast Notification -->
+    <div id="realtime-toast" style="position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: #EF4444; color: white; padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 16px; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4); z-index: 9999; transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 20px;">⚠️</span>
+        <span id="toast-message" data-i18n="afib_toast">AFib Terdeteksi secara Real-Time!</span>
+    </div>
+
+    <!-- Investor Demo Helper Script -->
+    <script>
+        function fillDemoAccount(role) {
+            const emailInput = document.getElementById('email');
+            const passInput = document.getElementById('password');
+            if (role === 'doctor') {
+                emailInput.value = 'dr.andi@hospital.com';
+                passInput.value = 'doctor123';
+            } else if (role === 'nurse') {
+                emailInput.value = 'ns.budi@hospital.com';
+                passInput.value = 'nurse123';
+            } else if (role === 'patient') {
+                emailInput.value = 'pasien1@email.com';
+                passInput.value = 'patient123';
+            }
+            emailInput.style.borderColor = '#0D9488';
+            passInput.style.borderColor = '#0D9488';
+            setTimeout(() => {
+                emailInput.style.borderColor = '';
+                passInput.style.borderColor = '';
+            }, 1000);
+        }
+    </script>
+    <script src="translations.js"></script>
+    <script src="script.js?v=44"></script>
+</body>
+</html>

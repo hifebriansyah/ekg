@@ -1,0 +1,152 @@
+# ============================================================
+# detakita - Holter EKG Telemedicine Platform (.gitignore)
+# ============================================================
+
+# ===================== DEPENDENCIES =======================
+node_modules/
+.expo/
+.dart_tool/
+.idea/
+.vscode/
+.claude/
+.npm
+package-lock.json.bak
+
+# ===================== BUILDS & RUNTIMES ==================
+# Flutter build artifacts
+ekg_flutter/build/
+ekg_flutter/.flutter-plugins
+ekg_flutter/.flutter-plugins-dependencies
+ekg_flutter/.metadata
+ekg_flutter/*.iml
+
+# PyInstaller & compiler outputs
+build/
+dist/
+*.spec
+*.so
+*.exe
+*.dll
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# ===================== LARGE BINARIES & MEDIA =============
+*.apk
+*.zip
+*.rar
+*.tar.gz
+*.mp4
+*.mkv
+*.mov
+
+# ===================== ML DATASETS & WEIGHTS ==============
+# Raw datasets from PhysioNet and processed numpy dumps
+ml_engine/raw_data/
+ml_engine/data_ltafdb/
+ml_engine/processed/
+ml_engine/archive_dryrun/
+ml_engine/results_dryrun/
+ml_engine/test_chunk.bin
+*.npz
+*.npy
+
+# Large trained model binary weights (distribute via releases/model hub)
+*.h5
+*.keras
+
+# ===================== DATABASES ==========================
+*.db
+*.sqlite
+*.sqlite3
+
+# ===================== LOGS & TUNNELS =====================
+*.log
+*.out
+tunnel_url.txt
+
+# ===================== TEMPORARY & STAGING DIRS ===========
+scratch/
+temp_*/
+test_extract/
+test_unzip*/
+unpacked/
+staging/
+
+# ===================== EXTERNAL / SEPARATE REPOS ==========
+# Zenodo standalone package (has its own repository)
+zenodo_package/
+
+# Stitch UI design reference archive
+stitch_nurse_experience/
+
+# Academic thesis drafts, proposals, and progress presentations
+laporan/
+*.docx
+*.pptx
+
+# Legacy / duplicate root folders (actual files live inside webserver/)
+/public/
+/lib/
+
+# ===================== ROOT SCRATCH & AD-HOC SCRIPTS ======
+# Stale duplicate server files at root
+/server.js
+/database.js
+
+# Temporary ad-hoc audit, patch, and test scripts in root
+/audit_*.py
+/check_db_status.py
+/cleanup_ekg.ps1
+/extract.js
+/fix_*.py
+/inject_i18n.py
+/replace_texts.py
+/proposed_cooldown_patch.py
+/validate_cooldown_effect.py
+/test_*.py
+/test_*.js
+/gateway.js
+/run_localtunnel.js
+/run_tunnel.js
+/start_auto_system.bat
+/start_cloudflare_quick.bat
+/start_ekg_server.bat
+/start_ngrok_ekg.bat
+/update_cloud.sh
+/update_db.js
+
+# Scratch notes, URL dumps, and raw payload test data
+/*.txt
+/*.json
+/holter AD8232 skema_.pdf
+/MethodsX-Review*.docx
+/RESPONSE_TO_REVIEWERS.md
+/PROPOSAL_IP_FINANCING_DETAKITA.*
+/BUKU_PANDUAN_PENGGUNAAN_DETAKITA.html
+/Buku_Panduan_Pengujian_Sistem.html
+/MATERI_PELATIHAN_IOMT_DETAKITA_EKG.*
+
+# Scratch plots generated at root (keep ml_engine figures)
+/*.png
+/*.jpg
+/*.jpeg
+/=
+
+# ===================== SECRETS & CREDENTIALS ==============
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+ngrok.yml
+
+# ===================== OS ARTIFACTS =======================
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,14 @@
+{
+    "threshold_mode": "calibrated_cv_T",
+    "threshold_val": 0.5763,
+    "tn": 38851,
+    "fp": 11273,
+    "fn": 6129,
+    "tp": 28081,
+    "accuracy": 0.79365380510826,
+    "sensitivity": 0.8208418591055247,
+    "specificity": 0.7750977575612481,
+    "precision": 0.7135488133353661,
+    "f1_score": 0.7634440759066936,
+    "roc_auc": 0.8995571701268839
+}

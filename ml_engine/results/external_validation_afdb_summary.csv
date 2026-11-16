@@ -1,0 +1,4 @@
+threshold_mode,threshold_val,accuracy,sensitivity,specificity,precision,f1_score,roc_auc
+default_0.50,0.5,0.7956,0.8377,0.7669,0.7103,0.7688,0.8996
+calibrated_cv_T,0.5763,0.7937,0.8208,0.7751,0.7135,0.7634,0.8996
+operational_0.85,0.85,0.7879,0.7562,0.8096,0.7305,0.7431,0.8996

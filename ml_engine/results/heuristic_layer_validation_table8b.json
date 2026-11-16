@@ -1,0 +1,38 @@
+{
+    "study": "Item 4b: Empirical Validation of Clinical Regularity Guard and Hybrid Fallback",
+    "dataset": "PhysioNet MIT-BIH Atrial Fibrillation Database (AFDB, 23 records, 84,334 windows)",
+    "operating_threshold": 0.5763,
+    "override_events": {
+        "REGULARITY_GUARD": 6119,
+        "HYBRID_FALLBACK": 3257,
+        "NONE": 74958
+    },
+    "metrics_comparison": [
+        {
+            "configuration": "1. Raw Classifier Only (No Heuristics)",
+            "threshold": 0.5763,
+            "tn": 38851,
+            "fp": 11273,
+            "fn": 6129,
+            "tp": 28081,
+            "accuracy": 79.37,
+            "sensitivity": 82.08,
+            "specificity": 77.51,
+            "precision": 71.35,
+            "f1_score": 76.34
+        },
+        {
+            "configuration": "2. Proposed System (Raw Classifier + Heuristic Layer)",
+            "threshold": 0.5763,
+            "tn": 42232,
+            "fp": 7892,
+            "fn": 5618,
+            "tp": 28592,
+            "accuracy": 83.98,
+            "sensitivity": 83.58,
+            "specificity": 84.26,
+            "precision": 78.37,
+            "f1_score": 80.89
+        }
+    ]
+}

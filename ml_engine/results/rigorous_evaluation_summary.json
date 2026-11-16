@@ -1,0 +1,110 @@
+{
+    "evaluation_protocol": "5-Fold Stratified Group K-Fold Cross-Validation (Zero Subject Leakage)",
+    "data_sources": {
+        "ltafdb": "PhysioNet Long-Term Atrial Fibrillation Database (80 subjek lengkap)",
+        "shdb-af": "SHDB-AF: A Japanese Holter ECG Database of Atrial Fibrillation (93 subjek lengkap)"
+    },
+    "total_windows_10s": 1487081,
+    "total_unique_subjects": 173,
+    "calibrated_final_model": {
+        "median_best_epoch": 2,
+        "median_optimal_threshold": 0.5763
+    },
+    "cross_validation_metrics_summary": {
+        "default_0.50": {
+            "accuracy_mean": 0.9284,
+            "accuracy_std": 0.016,
+            "sensitivity_mean": 0.9173,
+            "sensitivity_std": 0.0401,
+            "specificity_mean": 0.9334,
+            "specificity_std": 0.0289,
+            "precision_mean": 0.8841,
+            "precision_std": 0.0316,
+            "f1_score_mean": 0.8994,
+            "f1_score_std": 0.0136,
+            "roc_auc_mean": 0.9701,
+            "roc_auc_std": 0.0202
+        },
+        "operational_0.85": {
+            "accuracy_mean": 0.9257,
+            "accuracy_std": 0.0168,
+            "sensitivity_mean": 0.8711,
+            "sensitivity_std": 0.0498,
+            "specificity_mean": 0.9541,
+            "specificity_std": 0.0197,
+            "precision_mean": 0.9126,
+            "precision_std": 0.0234,
+            "f1_score_mean": 0.8904,
+            "f1_score_std": 0.0208,
+            "roc_auc_mean": 0.9701,
+            "roc_auc_std": 0.0202
+        },
+        "optimal_val_T": {
+            "accuracy_mean": 0.9282,
+            "accuracy_std": 0.0185,
+            "sensitivity_mean": 0.9215,
+            "sensitivity_std": 0.0396,
+            "specificity_mean": 0.9298,
+            "specificity_std": 0.0364,
+            "precision_mean": 0.8813,
+            "precision_std": 0.0397,
+            "f1_score_mean": 0.8998,
+            "f1_score_std": 0.0158,
+            "roc_auc_mean": 0.9701,
+            "roc_auc_std": 0.0202
+        }
+    },
+    "patient_level_bootstrap_95ci_optimal_T": {
+        "accuracy": {
+            "mean": 0.9292,
+            "std": 0.1565,
+            "ci_lower_95": 0.905,
+            "ci_upper_95": 0.9511,
+            "n_evaluated_patients": 173
+        },
+        "sensitivity": {
+            "mean": 0.9042,
+            "std": 0.1713,
+            "ci_lower_95": 0.878,
+            "ci_upper_95": 0.929,
+            "n_evaluated_patients": 151
+        },
+        "specificity": {
+            "mean": 0.8714,
+            "std": 0.2747,
+            "ci_lower_95": 0.8313,
+            "ci_upper_95": 0.9108,
+            "n_evaluated_patients": 164
+        },
+        "precision": {
+            "mean": 0.7322,
+            "std": 0.3721,
+            "ci_lower_95": 0.6797,
+            "ci_upper_95": 0.7838,
+            "n_evaluated_patients": 170
+        },
+        "f1_score": {
+            "mean": 0.8204,
+            "std": 0.2608,
+            "ci_lower_95": 0.7756,
+            "ci_upper_95": 0.8605,
+            "n_evaluated_patients": 151
+        },
+        "burden_error_pct": {
+            "mean": 6.5986,
+            "std": 15.2684,
+            "ci_lower_95": 4.4076,
+            "ci_upper_95": 9.0174,
+            "n_evaluated_patients": 173
+        }
+    },
+    "symmetric_baseline_comparison": {
+        "baseline_model": "Random Forest on Pan-Tompkins-Style Continuous RR Features with inner-val threshold tuning & balanced class weights",
+        "rf_accuracy_T_opt_mean": 0.9007,
+        "rf_f1_T_opt_mean": 0.8639,
+        "rf_roc_auc_mean": 0.9583,
+        "cnn_lstm_accuracy_T_opt_mean": 0.9282,
+        "cnn_lstm_f1_T_opt_mean": 0.8998,
+        "cnn_lstm_roc_auc_mean": 0.9701
+    }
+}
