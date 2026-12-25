@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>detakita EKG ERD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&family=Spline+Sans+Mono:wght@400;600&display=swap">
+<style>
+/* The colors and fonts of the Command Center (cc/web/style.css) */
+:root{--bg:#f4e9d6;--dot:#dccbb0;--panel:#faf1e2;--ink:#201b11;--mute:#5f584c;--line:#cfc5b6;--soft:#f3e7d3;--edge:#989082;--acc:#9a4525;--acc-soft:#ffddb9;--pk:#865300;--fk:#9a4525;--dark:#3d3831;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template:auto 1fr/250px 1fr;height:100dvh;font:14px/1.45 "Commissioner",-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font:700 24px/28px "Crimson Pro",Georgia,serif;margin:0}
+header p{margin:0;color:var(--mute);font-size:13px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.tools button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13px;background:var(--panel)}
+.tools button:hover{background:var(--soft)}
+.tools button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:var(--panel)}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px}
+aside input{width:100%;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+aside h2{font-size:12px;color:var(--mute);margin:16px 0 4px;font-weight:600}
+#list button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;text-align:left;padding:5px 8px;border-radius:5px;overflow-wrap:anywhere}
+#list button:hover{background:var(--soft)}
+#list button.on{background:var(--acc-soft);color:var(--acc)}
+#list small{color:var(--mute)}
+.key{display:grid;grid-template-columns:44px 1fr;gap:6px 8px;align-items:center;font-size:12px;color:var(--mute)}
+.key svg{width:44px;height:16px}
+aside p{font-size:12px;color:var(--mute);margin:6px 0}
+main{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px}
+main.pan{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;width:1px;height:1px}
+.e{fill:none;stroke:var(--edge);stroke-width:1.5}
+.e.implied .l{stroke-dasharray:5 4}
+.e .o{fill:var(--bg)}
+#top .e{stroke:var(--acc);stroke-width:2.2}
+.card{position:absolute;width:270px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sel .card:not(.on):not(.near){opacity:.35}
+.card h3{margin:0;height:34px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:14px;background:var(--soft);border-bottom:1px solid var(--line);cursor:pointer}
+.card h3 small{font-weight:400;color:var(--mute);font-size:11px}
+.r{height:23px;padding:0 10px;display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.r b{flex:none;width:34px;font-size:10px;font-weight:700}
+.r u{text-decoration:none}.r .pk{color:var(--pk)}.r .fk{color:var(--fk)}
+.r span{overflow:hidden;text-overflow:ellipsis}
+.r i{margin-left:auto;font-style:normal;font-size:11px;color:var(--mute)}
+#info{position:absolute;right:12px;top:12px;bottom:12px;width:min(430px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:auto;padding:16px;cursor:auto;touch-action:auto;box-shadow:0 8px 28px #3d383133}
+#info[hidden]{display:none}
+#info h2{margin:0 36px 4px 0;font:600 22px/28px "Crimson Pro",Georgia,serif;overflow-wrap:anywhere}
+#info h4{margin:16px 0 4px;font-size:13px}
+#info p{margin:4px 0;color:var(--mute)}
+#info .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:6px;background:none;display:grid;place-items:center}
+#info .x:hover{background:var(--soft)}
+#info ul{margin:0;padding:0;list-style:none}
+#info li{padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#info li small{display:block;color:var(--mute);font-size:12px}
+#info code{font:12px "Spline Sans Mono",ui-monospace,Menlo,monospace}
+#info .go{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-align:left}
+@media (max-width:760px){body{grid-template:auto auto 1fr/1fr}aside{border:0;border-bottom:1px solid var(--line);max-height:104px;padding:8px 12px}aside .more{display:none}#list{display:flex;gap:4px;overflow-x:auto;margin-top:6px}#list button{width:auto;white-space:nowrap}#list small{display:none}.tools{margin:0}#info{top:auto;height:62%}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>detakita EKG database</h1><p id="sub"></p></div>
+  <div class="tools">
+    <button id="keys" aria-pressed="false" title="Show only primary and foreign keys"><svg class="i" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>Keys only</button>
+    <button id="out" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="in" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="fit"><svg class="i" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Fit</button>
+  </div>
+</header>
+<aside>
+  <input id="q" type="search" placeholder="Find a table or column" aria-label="Find a table or column">
+  <div id="list"></div>
+  <div class="more">
+    <h2>What the lines mean</h2>
+    <div class="key">
+      <svg viewBox="0 0 44 16"><g class="e"><path d="M0 8h44M12 8 0 2M12 8 0 14"/></g></svg><span>Many rows</span>
+      <svg viewBox="0 0 44 16"><g class="e"><path d="M0 8h44M36 2v12"/></g></svg><span>Always one row</span>
+      <svg viewBox="0 0 44 16"><g class="e"><path d="M0 8h23M31 8h13M38 2v12"/><circle cx="27" cy="8" r="4"/></g></svg><span>One row, or no row</span>
+      <svg viewBox="0 0 44 16"><g class="e implied"><path class="l" d="M0 8h44"/></g></svg><span>Used by the code only. The database does not check it. (ref)</span>
+    </div>
+    <h2>About this database</h2>
+    <div id="about"></div>
+  </div>
+</aside>
+<main id="view"><div id="stage"><svg id="under"></svg><div id="cards"></div><svg id="top"></svg></div><section id="info" aria-live="polite" hidden></section></main>
+<script>
+// Everything on this page is drawn from this one object. After a schema change, edit it here.
+const ERD = {
+ "engine": "SQLite file",
+ "source": "webserver/database.js",
+ "notes": [
+  "The file is webserver/ekg_data.db. The ecg project is for the same service, but it has its own database."
+ ],
+ "layout": [
+  [
+   "users"
+  ],
+  [
+   "sessions"
+  ],
+  [
+   "ekg_data",
+   "ekg_events"
+  ]
+ ],
+ "date": "25 Dec 2026",
+ "tables": [
+  {
+   "name": "users",
+   "note": "Nurses, doctors and patients, told apart by role.",
+   "indexes": [
+    "unique (email)"
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "email",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": true,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "password",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": "bcrypt hash"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": "nurse, doctor or patient"
+    },
+    {
+     "name": "nik",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "dob",
+     "type": "DATE",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "gender",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "medical_history",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "'approved'",
+     "note": "approved or pending"
+    }
+   ]
+  },
+  {
+   "name": "sessions",
+   "note": "One Holter recording of one patient.",
+   "indexes": [],
+   "columns": [
+    {
+     "name": "session_id",
+     "type": "TEXT",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "patient_id",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "nurse_id",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "doctor_id",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "duration_minutes",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "valid_hours",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "sync_interval",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "1",
+     "note": ""
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "'active'",
+     "note": "'active' or 'completed'"
+    },
+    {
+     "name": "doctor_notes",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "ai_status",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "'none'",
+     "note": ""
+    },
+    {
+     "name": "ai_report",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "CURRENT_TIMESTAMP",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "ekg_data",
+   "note": "Heart rate and waveform, one row per sync.",
+   "indexes": [
+    "idx_ekg_session_id ON ekg_data(session_id, id)",
+    "idx_ekg_session_time ON ekg_data(session_id, timestamp)"
+   ],
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "session_id",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "bpm",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "ecg_waveform",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": "JSON list of samples"
+    },
+    {
+     "name": "timestamp",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "CURRENT_TIMESTAMP",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "ekg_events",
+   "note": "Events logged during a session.",
+   "indexes": [],
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "session_id",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "event_type",
+     "type": "TEXT",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": null,
+     "note": ""
+    },
+    {
+     "name": "timestamp",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "unique": false,
+     "default": "CURRENT_TIMESTAMP",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sessions",
+   "cols": [
+    "nurse_id"
+   ],
+   "to": "users",
+   "toCols": [
+    "id"
+   ],
+   "declared": true,
+   "one": false,
+   "optional": true,
+   "onDelete": "",
+   "note": ""
+  },
+  {
+   "from": "sessions",
+   "cols": [
+    "patient_id"
+   ],
+   "to": "users",
+   "toCols": [
+    "id"
+   ],
+   "declared": true,
+   "one": false,
+   "optional": true,
+   "onDelete": "",
+   "note": ""
+  },
+  {
+   "from": "ekg_data",
+   "cols": [
+    "session_id"
+   ],
+   "to": "sessions",
+   "toCols": [
+    "session_id"
+   ],
+   "declared": true,
+   "one": false,
+   "optional": true,
+   "onDelete": "",
+   "note": ""
+  },
+  {
+   "from": "ekg_events",
+   "cols": [
+    "session_id"
+   ],
+   "to": "sessions",
+   "toCols": [
+    "session_id"
+   ],
+   "declared": true,
+   "one": false,
+   "optional": true,
+   "onDelete": "",
+   "note": ""
+  },
+  {
+   "from": "sessions",
+   "cols": [
+    "doctor_id"
+   ],
+   "to": "users",
+   "toCols": [
+    "id"
+   ],
+   "declared": false,
+   "one": false,
+   "optional": true,
+   "onDelete": "",
+   "note": "Added later without a foreign key; joined in the queries"
+  }
+ ]
+};
+</script>
+<script>
+const W = 270, HEAD = 34, ROW = 23, GAPX = 130, GAPY = 30;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const T = Object.fromEntries(ERD.tables.map((t) => [t.name, t]));
+let keysOnly = false, chosen = null, z = 1, px = 0, py = 0;
+const linked = new Set(ERD.links.flatMap((l) => [...l.cols.map((c) => l.from + "." + c), ...l.toCols.map((c) => l.to + "." + c)]));
+const tag = (t, c) => { // PK, FK, or ref for a link the database itself does not know
+  const out = ERD.links.filter((l) => l.from === t.name && l.cols.includes(c.name));
+  return [c.pk && '<u class="pk">PK</u>', out.length && `<u class="fk">${out.some((l) => l.declared) ? "FK" : "ref"}</u>`].filter(Boolean).join(" ");
+};
+const rows = (t) => (keysOnly ? t.columns.filter((c) => c.pk || linked.has(t.name + "." + c.name)) : t.columns);
+const height = (t) => HEAD + rows(t).length * ROW + 5;
+
+function place() {
+  const tall = ERD.layout.map((col) => col.reduce((h, n) => h + height(T[n]) + GAPY, -GAPY));
+  const max = Math.max(...tall);
+  ERD.layout.forEach((col, i) => {
+    let y = (max - tall[i]) / 2;
+    for (const n of col) { T[n].x = i * (W + GAPX); T[n].y = y; y += height(T[n]) + GAPY; }
+  });
+}
+function drawCards() {
+  $("cards").innerHTML = ERD.tables.map((t) => `<div class="card" data-t="${esc(t.name)}" style="left:${t.x}px;top:${t.y}px"><h3>${esc(t.name)}<small>${t.columns.length} columns</small></h3>` +
+    rows(t).map((c) => `<div class="r" title="${esc(c.note || c.name)}"><b>${tag(t, c)}</b><span>${esc(c.name)}</span><i>${esc(c.type.toLowerCase())}${c.nullable ? "?" : ""}</i></div>`).join("") + "</div>").join("");
+}
+const rowY = (t, col) => t.y + HEAD + rows(t).findIndex((c) => c.name === col) * ROW + ROW / 2;
+function path(l) {
+  const a = T[l.from], b = T[l.to], ya = rowY(a, l.cols[0]), yb = rowY(b, l.toCols[0]);
+  let da = 1, db = 1; // the side each end leaves from: 1 right, -1 left
+  if (a.x + W < b.x) db = -1; else if (b.x + W < a.x) da = -1;
+  const xa = a.x + (da > 0 ? W : 0), xb = b.x + (db > 0 ? W : 0);
+  const bend = da === db ? 60 : Math.max(50, Math.abs(xb - xa) / 2);
+  const a1 = xa + 12 * da, b1 = xb + (l.optional ? 18 : 12) * db;
+  const many = l.one ? `M${xa} ${ya}H${a1}M${xa + 8 * da} ${ya - 6}v12` : `M${a1} ${ya}L${xa} ${ya - 6}M${a1} ${ya}H${xa}M${a1} ${ya}L${xa} ${ya + 6}`;
+  const one = l.optional ? `M${xb} ${yb}H${xb + 10 * db}M${xb + 6 * db} ${yb - 6}v12` : `M${xb} ${yb}H${b1}M${xb + 8 * db} ${yb - 6}v12`;
+  return `<g class="e ${l.declared ? "" : "implied"}"><path class="l" d="M${a1} ${ya}C${a1 + bend * da} ${ya} ${b1 + bend * db} ${yb} ${b1} ${yb}"/><path d="${many}${one}"/>${l.optional ? `<circle class="o" cx="${xb + 14 * db}" cy="${yb}" r="4"/>` : ""}</g>`;
+}
+function drawLinks() {
+  const hot = (l) => chosen && (l.from === chosen || l.to === chosen);
+  $("under").innerHTML = ERD.links.filter((l) => !hot(l)).map(path).join("");
+  $("top").innerHTML = ERD.links.filter(hot).map(path).join("");
+}
+function mark() {
+  const near = new Set(ERD.links.flatMap((l) => (l.from === chosen ? [l.to] : l.to === chosen ? [l.from] : [])));
+  $("stage").classList.toggle("sel", !!chosen);
+  document.querySelectorAll(".card").forEach((c) => { c.classList.toggle("on", c.dataset.t === chosen); c.classList.toggle("near", near.has(c.dataset.t)); });
+  document.querySelectorAll("#list button").forEach((b) => b.classList.toggle("on", b.dataset.t === chosen));
+  drawLinks();
+}
+function choose(name, center) {
+  chosen = name;
+  mark();
+  const box = $("info");
+  box.hidden = !name;
+  if (!name) return;
+  const t = T[name];
+  const go = (n) => `<button class="go" data-go="${esc(n)}">${esc(n)}</button>`;
+  const link = (l, other) => `<li>${go(other)}<small><code>${esc(l.from)}.${esc(l.cols.join(", "))}</code> to <code>${esc(l.to)}.${esc(l.toCols.join(", "))}</code>${l.onDelete ? ` · on delete: ${esc(l.onDelete.toLowerCase())}` : ""}${l.declared ? "" : " · not checked by the database"}${l.note ? `<br>${esc(l.note)}` : ""}</small></li>`;
+  const out = ERD.links.filter((l) => l.from === name), into = ERD.links.filter((l) => l.to === name);
+  box.innerHTML = `<button class="x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2>${esc(name)}</h2>${t.note ? `<p>${esc(t.note)}</p>` : ""}` +
+    (out.length ? `<h4>Points to</h4><ul>${out.map((l) => link(l, l.to)).join("")}</ul>` : "") +
+    (into.length ? `<h4>Used by</h4><ul>${into.map((l) => link(l, l.from)).join("")}</ul>` : "") +
+    `<h4>Columns</h4><ul>${t.columns.map((c) => `<li><strong>${esc(c.name)}</strong> <code>${esc(c.type)}</code><small>${[c.pk && "primary key", c.unique && "unique", c.nullable ? "can be empty" : "must have a value", c.default != null && `default ${esc(c.default)}`].filter(Boolean).join(" · ")}${c.note ? `<br>${esc(c.note)}` : ""}</small></li>`).join("")}</ul>` +
+    (t.indexes.length ? `<h4>Indexes</h4><ul>${t.indexes.map((i) => `<li><code>${esc(i)}</code></li>`).join("")}</ul>` : "");
+  box.scrollTop = 0;
+  if (center) {
+    const v = $("view"), wide = v.clientWidth > 760, w = v.clientWidth - (wide ? 450 : 0), h = v.clientHeight * (wide ? 1 : 0.36);
+    z = Math.max(z, 0.7);
+    px = w / 2 - (t.x + W / 2) * z; py = Math.max(20, h / 2 - (height(t) / 2) * z) - t.y * z;
+    move();
+  }
+}
+const move = () => { $("stage").style.transform = `translate(${px}px,${py}px) scale(${z})`; };
+function zoom(k, cx = $("view").clientWidth / 2, cy = $("view").clientHeight / 2) {
+  const n = Math.min(2, Math.max(0.15, z * k));
+  px = cx - ((cx - px) * n) / z; py = cy - ((cy - py) * n) / z; z = n; move();
+}
+function fit() {
+  const v = $("view"), r = Math.max(...ERD.tables.map((t) => t.x + W)), b = Math.max(...ERD.tables.map((t) => t.y + height(t)));
+  const l = Math.min(...ERD.tables.map((t) => t.x)), u = Math.min(...ERD.tables.map((t) => t.y));
+  z = Math.max(0.15, Math.min(1, (v.clientWidth - 90) / (r - l), (v.clientHeight - 50) / (b - u)));
+  px = (v.clientWidth - (r + l) * z) / 2; py = (v.clientHeight - (b + u) * z) / 2; move();
+}
+function list() {
+  const q = $("q").value.trim().toLowerCase();
+  $("list").innerHTML = ERD.tables.map((t) => {
+    const hit = t.name.toLowerCase().includes(q) ? "" : t.columns.find((c) => c.name.toLowerCase().includes(q))?.name;
+    return hit === undefined ? "" : `<button data-t="${esc(t.name)}" class="${t.name === chosen ? "on" : ""}">${esc(t.name)}<small>${esc(hit)}</small></button>`;
+  }).join("") || "<p>No table or column has that name.</p>";
+}
+function draw() { drawCards(); mark(); }
+
+$("sub").textContent = `${ERD.engine} · ${ERD.tables.length} tables · ${ERD.links.length} links · from ${ERD.source} · ${ERD.date}`;
+$("about").innerHTML = ERD.notes.map((n) => `<p>${esc(n)}</p>`).join("");
+place(); draw(); list(); fit();
+$("q").oninput = list;
+$("list").onclick = (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.t, true); };
+$("keys").onclick = (e) => { keysOnly = !keysOnly; e.currentTarget.setAttribute("aria-pressed", keysOnly); place(); draw(); fit(); };
+$("in").onclick = () => zoom(1.25); $("out").onclick = () => zoom(0.8); $("fit").onclick = fit;
+$("info").onclick = (e) => { if (e.target.closest(".x")) choose(null); const g = e.target.closest("[data-go]"); if (g) choose(g.dataset.go, true); };
+addEventListener("keydown", (e) => { if (e.key === "Escape") choose(null); });
+addEventListener("resize", fit);
+
+const view = $("view"), fingers = new Map();
+let grab = null, spread = 0;
+view.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("#info")) return;
+  fingers.set(e.pointerId, e); view.setPointerCapture(e.pointerId);
+  const card = e.target.closest(".card");
+  grab = { x: e.clientX, y: e.clientY, card: card && e.target.closest("h3") ? card : null, name: card?.dataset.t, moved: false };
+});
+view.addEventListener("pointermove", (e) => {
+  if (!fingers.has(e.pointerId)) return;
+  fingers.set(e.pointerId, e);
+  if (fingers.size === 2) { // pinch
+    const [a, b] = [...fingers.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = view.getBoundingClientRect();
+    if (spread) zoom(d / spread, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top);
+    spread = d; grab = null; return;
+  }
+  if (!grab) return;
+  const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+  if (!grab.moved && Math.hypot(dx, dy) < 4) return;
+  grab.moved = true; grab.x = e.clientX; grab.y = e.clientY;
+  if (grab.card) { // a table is moved by its name bar
+    const t = T[grab.name]; t.x += dx / z; t.y += dy / z;
+    grab.card.style.left = t.x + "px"; grab.card.style.top = t.y + "px"; drawLinks();
+  } else { view.classList.add("pan"); px += dx; py += dy; move(); }
+});
+const drop = (e) => { fingers.delete(e.pointerId); spread = 0; view.classList.remove("pan"); if (e.type === "pointerup" && grab && !grab.moved) choose(grab.name ?? null); grab = null; };
+view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
+view.addEventListener("wheel", (e) => {
+  if (e.target.closest("#info")) return;
+  e.preventDefault();
+  const r = view.getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top); else { px -= e.deltaX; py -= e.deltaY; move(); }
+}, { passive: false });
+</script>
+</body>
+</html>
